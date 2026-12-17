@@ -63,168 +63,266 @@ init_auth_db()
 st.markdown("""
 <style>
 
+/* Main application */
 .stApp {
-    background-color: #ffffff;
-    color: #172b45;
+    background-color: #EFF4FF;
+    color: #173C83;
 }
 
-/* Streamlit header */
-
+/* Header */
 [data-testid="stHeader"] {
-    background-color: #ffffff !important;
+    background-color: transparent !important;
 }
 
-/* Fix heading visibility across all pages */
-
+/* Compact dashboard layout */
 section[data-testid="stMain"] .block-container,
 div[data-testid="stMainBlockContainer"] {
-    padding-top: 5rem !important;
-    padding-bottom: 2rem !important;
-    padding-left: 2.5rem !important;
-    padding-right: 2.5rem !important;
+    padding-top: 3rem !important;
+    padding-bottom: 0.5rem !important;
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
     max-width: 100% !important;
 }
 
-/* Main headings */
+/* Reduce vertical spacing */
+[data-testid="stVerticalBlock"] {
+    gap: 0.65rem !important;
+}
 
+/* Main headings */
 section[data-testid="stMain"] h1 {
-    color: #172b45 !important;
-    font-size: 2.3rem !important;
+    color: #173C83 !important;
+    font-size: 1.8rem !important;
     font-weight: 700 !important;
-    line-height: 1.3 !important;
-    margin-top: 0.5rem !important;
-    margin-bottom: 1rem !important;
-    padding-top: 0.25rem !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+    padding: 0.2rem 0 !important;
 }
 
 /* Section headings */
-
 section[data-testid="stMain"] h2 {
-    color: #172b45 !important;
+    color: #173C83 !important;
+    font-size: 1.35rem !important;
     font-weight: 600 !important;
-    line-height: 1.4 !important;
-    margin-top: 1rem !important;
-    margin-bottom: 0.75rem !important;
+    margin: 0.3rem 0 !important;
+    padding: 0 !important;
 }
 
 /* Subheadings */
-
 section[data-testid="stMain"] h3 {
-    color: #243b53 !important;
-    font-weight: 600 !important;
-    line-height: 1.4 !important;
-    margin-top: 0.75rem !important;
-    margin-bottom: 0.5rem !important;
+    color: #173C83 !important;
+    font-size: 1.1rem !important;
+    margin: 0.2rem 0 !important;
+    padding: 0 !important;
 }
 
-/* Dashboard metric labels */
+/* Compact metric cards */
+[data-testid="stMetric"] {
+    background-color: #FFFFFF !important;
+    border: 1px solid #D6E2FA !important;
+    border-radius: 12px !important;
+    padding: 12px 16px !important;
+    box-shadow: 0 3px 10px rgba(37,99,235,0.05);
+}
 
 [data-testid="stMetricLabel"],
 [data-testid="stMetricLabel"] p {
-    color: #334155 !important;
+    color: #475569 !important;
+    font-size: 13px !important;
     font-weight: 600 !important;
 }
 
-/* Dashboard metric values */
-
 [data-testid="stMetricValue"],
 [data-testid="stMetricValue"] div {
-    color: #172b45 !important;
+    color: #173C83 !important;
+    font-size: 1.7rem !important;
     font-weight: 700 !important;
 }
 
-[data-testid="stMetricDelta"] {
-    color: #334155 !important;
+/* White content cards */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: #FFFFFF;
+    border-radius: 12px !important;
 }
 
-/* Metric cards */
-
-[data-testid="stMetric"] {
-    background-color: #ffffff !important;
-}
-
-/* Navy blue sidebar */
-
+/* Royal blue sidebar */
 [data-testid="stSidebar"] {
-    background-color: #142d49 !important;
+    background-color: #173C83 !important;
 }
 
 [data-testid="stSidebar"] * {
-    color: #ffffff;
+    color: #FFFFFF !important;
+}
+
+/* Compact sidebar */
+[data-testid="stSidebarContent"] {
+    padding-top: 0.5rem !important;
+}
+
+[data-testid="stSidebarUserContent"] {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
 }
 
 [data-testid="stSidebar"]
-[data-testid="stMarkdownContainer"] p {
-    color: #ffffff !important;
+[data-testid="stVerticalBlock"] {
+    gap: 0.4rem !important;
 }
 
-/* Sidebar dividers */
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    font-size: 1.1rem !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
 
-[data-testid="stSidebar"] hr {
-    border-color: #52677d !important;
+[data-testid="stSidebar"] p {
+    font-size: 13px !important;
+    margin: 0 !important;
+}
+
+[data-testid="stSidebar"] a {
+    color: #DBEAFE !important;
 }
 
 /* Sidebar width */
-
-section[data-testid="stSidebar"] {
-    width: 250px !important;
-    min-width: 250px !important;
-    max-width: 250px !important;
+@media (min-width: 769px) {
+    section[data-testid="stSidebar"] {
+        width: 235px !important;
+        min-width: 235px !important;
+        max-width: 235px !important;
+    }
 }
 
-/* Sidebar scrolling */
-
-section[data-testid="stSidebar"] > div {
-    height: 100vh !important;
-    overflow-y: auto !important;
+/* Navigation */
+[data-testid="stSidebar"] [role="radiogroup"] {
+    gap: 5px !important;
 }
 
-/* Main content */
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    padding: 5px 8px !important;
+    border-radius: 7px !important;
+}
 
-section[data-testid="stMain"] {
-    min-width: 0 !important;
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background-color: #2563EB !important;
+}
+
+[data-testid="stSidebar"] label:has(input:checked) {
+    background-color: #2563EB !important;
 }
 
 /* Sidebar buttons */
-
 [data-testid="stSidebar"] button {
-    background-color: #243f5c !important;
-    border: 1px solid #52677d !important;
+    background-color: #2563EB !important;
+    border: 1px solid #60A5FA !important;
     border-radius: 8px !important;
-}
-
-[data-testid="stSidebar"] button p {
-    color: #ffffff !important;
+    min-height: 35px !important;
 }
 
 [data-testid="stSidebar"] button:hover {
-    background-color: #365675 !important;
+    background-color: #1D4ED8 !important;
 }
 
-/* Financial disclaimer footer */
+/* Reduce divider spacing */
+hr {
+    margin-top: 0.5rem !important;
+    margin-bottom: 0.5rem !important;
+}
 
+[data-testid="stSidebar"] hr {
+    border-color: #5275B5 !important;
+}
+
+/* Primary buttons */
+button[kind="primary"],
+button[kind="primaryFormSubmit"] {
+    background-color: #2563EB !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 8px !important;
+}
+
+/* Compact footer */
 .moneymentor-footer {
-    color: #64748b;
-    font-size: 13px;
+    color: #64748B;
+    font-size: 11px;
     text-align: center;
-    padding: 20px 10px;
-    margin-top: 20px;
+    padding: 5px;
+    margin-top: 5px;
 }
 
-/* Mobile screen adjustments */
-
+/* Mobile adjustments */
 @media (max-width: 768px) {
 
     section[data-testid="stMain"] .block-container,
     div[data-testid="stMainBlockContainer"] {
-        padding-top: 5rem !important;
+        padding-top: 3rem !important;
         padding-left: 1rem !important;
         padding-right: 1rem !important;
     }
 
     section[data-testid="stMain"] h1 {
-        font-size: 1.8rem !important;
+        font-size: 1.5rem !important;
     }
+}
+
+
+/* Compact main content */
+
+div[data-testid="stMainBlockContainer"] {
+    padding-top: 2.5rem !important;
+    padding-bottom: 0.5rem !important;
+}
+
+[data-testid="stMain"] [data-testid="stVerticalBlock"] {
+    gap: 0.65rem !important;
+}
+
+/* Sidebar alignment */
+
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+    gap: 0.75rem !important;
+}
+
+[data-testid="stSidebar"] p {
+    line-height: 1.5 !important;
+}
+
+[data-testid="stSidebar"] a {
+    color: #DBEAFE !important;
+}
+
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    line-height: 1.5 !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    padding: 4px 8px !important;
+}
+
+/* Compact dashboard headings */
+
+[data-testid="stMain"] h1 {
+    font-size: 1.8rem !important;
+}
+
+[data-testid="stMain"] h2 {
+    font-size: 1.3rem !important;
+}
+
+[data-testid="stMain"] h3 {
+    font-size: 1.1rem !important;
+}
+
+/* Compact footer */
+
+.moneymentor-footer {
+    padding: 4px !important;
+    margin-top: 4px !important;
+    font-size: 11px !important;
 }
 
 </style>
@@ -244,10 +342,6 @@ if not is_authenticated():
 
 # =====================================================
 # CATEGORIES
-# =====================================================
-
-# =====================================================
-# SIDEBAR NAVIGATION
 # =====================================================
 
 
@@ -494,41 +588,316 @@ def categorize_description(description):
 # =====================================================
 
 
+
+def navigate_to(destination, transaction_type=None):
+    st.session_state["moneymentor_navigation"] = destination
+
+    if transaction_type is not None:
+        st.session_state["transaction_type_selector"] = transaction_type
+
+
+
+st.markdown("""
+<style>
+
+[data-testid="stSidebar"] {
+    background: #173C83 !important;
+}
+
+[data-testid="stSidebarUserContent"] {
+    padding-top: 0.8rem !important;
+    padding-bottom: 1rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+    gap: 0.45rem !important;
+}
+
+[data-testid="stSidebar"] p {
+    line-height: 1.5 !important;
+}
+
+.mm-brand {
+    padding: 4px 0 12px;
+}
+
+.mm-brand-title {
+    font-size: 23px !important;
+    font-weight: 750;
+    color: white !important;
+    line-height: 1.4 !important;
+}
+
+.mm-brand-subtitle {
+    font-size: 11px !important;
+    color: #BFDBFE !important;
+    line-height: 1.6 !important;
+    margin-top: 5px;
+}
+
+.mm-menu-label {
+    font-size: 10px !important;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #BFDBFE !important;
+    padding: 6px 0;
+}
+
+[data-testid="stSidebar"] button {
+    width: 100% !important;
+    min-height: 38px !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 8px !important;
+    justify-content: flex-start !important;
+    padding: 7px 10px !important;
+    box-shadow: none !important;
+}
+
+[data-testid="stSidebar"] button p {
+    font-size: 13px !important;
+    color: #FFFFFF !important;
+    font-weight: 500 !important;
+    text-align: left !important;
+    line-height: 1.4 !important;
+}
+
+[data-testid="stSidebar"] button:hover {
+    background: #315AA0 !important;
+    border-color: transparent !important;
+}
+
+[data-testid="stSidebar"] button[kind="primary"] {
+    background: #2563EB !important;
+    border: 1px solid #60A5FA !important;
+}
+
+[data-testid="stSidebar"] hr {
+    margin: 10px 0 !important;
+    border-color: #5275B5 !important;
+}
+
+.mm-account {
+    background: #21488D;
+    border: 1px solid #4268A8;
+    border-radius: 10px;
+    padding: 12px;
+    margin: 3px 0 8px;
+}
+
+.mm-account-name {
+    font-size: 15px !important;
+    font-weight: 650;
+    line-height: 1.5 !important;
+    overflow-wrap: anywhere;
+}
+
+.mm-account-email {
+    font-size: 11px !important;
+    color: #BFDBFE !important;
+    line-height: 1.6 !important;
+    overflow-wrap: anywhere;
+    margin-top: 4px;
+}
+
+.mm-account-label {
+    font-size: 10px !important;
+    color: #BFDBFE !important;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+[data-testid="stSidebar"] .st-key-moneymentor_logout button {
+    background: #2563EB !important;
+    border: 1px solid #60A5FA !important;
+    justify-content: center !important;
+    min-height: 38px !important;
+}
+
+
+/* FINAL SIDEBAR ALIGNMENT */
+
+[data-testid="stSidebarUserContent"] {
+    padding-top: 0 !important;
+    padding-left: 0.8rem !important;
+    padding-right: 0.8rem !important;
+}
+
+[data-testid="stSidebarHeader"] {
+    padding-top: 0.3rem !important;
+    padding-bottom: 0.3rem !important;
+    min-height: 30px !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+    gap: 0.2rem !important;
+}
+
+.mm-brand {
+    padding: 0 0 6px !important;
+}
+
+.mm-brand-title {
+    font-size: 19px !important;
+    white-space: nowrap !important;
+    line-height: 1.4 !important;
+}
+
+.mm-brand-subtitle {
+    font-size: 11px !important;
+    margin-top: 5px !important;
+    line-height: 1.4 !important;
+}
+
+.mm-menu-label {
+    padding: 3px 0 !important;
+}
+
+[data-testid="stSidebar"] button {
+    min-height: 33px !important;
+    padding: 5px 8px !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+}
+
+[data-testid="stSidebar"] button
+[data-testid="stMarkdownContainer"] {
+    width: 100% !important;
+    text-align: left !important;
+}
+
+[data-testid="stSidebar"] button p {
+    text-align: left !important;
+    font-size: 13px !important;
+}
+
+[data-testid="stSidebar"] hr {
+    margin: 5px 0 !important;
+}
+
+.mm-account {
+    padding: 9px !important;
+    margin: 2px 0 5px !important;
+}
+
+.mm-account-label {
+    margin-bottom: 4px !important;
+}
+
+.mm-account-email {
+    margin-top: 2px !important;
+}
+
+[data-testid="stSidebar"] .st-key-moneymentor_logout button {
+    min-height: 35px !important;
+    justify-content: center !important;
+}
+
+[data-testid="stSidebar"] .st-key-moneymentor_logout button p {
+    text-align: center !important;
+}
+
+
+/* SIDEBAR SPACING CORRECTION */
+
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+    gap: 0.5rem !important;
+}
+
+.mm-brand {
+    padding-bottom: 12px !important;
+}
+
+.mm-menu-label {
+    display: block !important;
+    line-height: 1.5 !important;
+    padding: 6px 0 !important;
+    margin-bottom: 6px !important;
+}
+
+[data-testid="stSidebar"] button {
+    min-height: 34px !important;
+}
+
+[data-testid="stSidebar"] button p {
+    width: 100% !important;
+    text-align: left !important;
+}
+
+.mm-account {
+    margin-top: 8px !important;
+    margin-bottom: 10px !important;
+    padding: 12px !important;
+}
+
+[data-testid="stSidebar"] .st-key-moneymentor_logout button {
+    margin-top: 8px !important;
+}
+
+[data-testid="stSidebar"] .st-key-moneymentor_logout button p {
+    text-align: center !important;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+
+# Initialize navigation
+
+if "moneymentor_navigation" not in st.session_state:
+    st.session_state["moneymentor_navigation"] = "Dashboard"
+
+
 with st.sidebar:
 
     st.markdown(
-        "<h2 style='color:white;'>MoneyMentor</h2>",
+        '<div class="mm-brand">'
+        '<div class="mm-brand-title">💰 MoneyMentor</div>'
+        '<div class="mm-brand-subtitle">'
+        'Your Personal Financial Wellbeing Coach'
+        '</div></div>',
         unsafe_allow_html=True
     )
 
-    st.caption(
-        "Your Personal Financial Wellbeing Coach"
-    )
-
     st.divider()
 
-    page = st.radio(
-        "Navigation",
-        [
-            "Dashboard",
-            "Income & Expenses",
-            "Statement Analyzer",
-            "Budget Planner",
-            "Financial Goals",
-            "Emergency Fund",
-            "Subscriptions & Debt",
-            "AI Money Coach"
-        ],
-        label_visibility="collapsed",
-        key="moneymentor_navigation"
+    st.markdown(
+        '<div class="mm-menu-label">MAIN MENU</div>',
+        unsafe_allow_html=True
     )
 
-    st.divider()
+    navigation_items = [
+        ("Dashboard", "🏠"),
+        ("Income & Expenses", "💳"),
+        ("Statement Analyzer", "📄"),
+        ("Budget Planner", "📊"),
+        ("Financial Goals", "🎯"),
+        ("Emergency Fund", "🛡️"),
+        ("Subscriptions & Debt", "💰"),
+        ("AI Money Coach", "🤖")
+    ]
 
-    st.caption("Version 1.0.0")
+    for index, (destination, icon) in enumerate(navigation_items):
+
+        active = (
+            st.session_state["moneymentor_navigation"]
+            == destination
+        )
+
+        st.button(
+            f"{icon}  {destination}",
+            key=f"sidebar_nav_{index}",
+            width="stretch",
+            type="primary" if active else "secondary",
+            on_click=navigate_to,
+            args=(destination,)
+        )
 
 
-# Display logged-in user and logout button
+page = st.session_state["moneymentor_navigation"]
+
 
 show_user_profile()
 
@@ -542,87 +911,102 @@ if page == "Dashboard":
     st.title("Financial Dashboard")
 
     st.caption(
-        "Understand your money. Build better financial habits."
+        "Welcome to MoneyMentor! Manage your money and plan your future."
     )
 
-    # Get transaction data
     transactions = st.session_state.transactions.copy()
 
-    if transactions.empty:
+    total_income = transactions.loc[
+        transactions["Type"] == "Income",
+        "Amount"
+    ].sum()
 
-        total_income = 0
-        total_expenses = 0
-        balance = 0
+    total_expenses = transactions.loc[
+        transactions["Type"] == "Expense",
+        "Amount"
+    ].sum()
 
-    else:
+    balance = total_income - total_expenses
 
-        total_income = transactions.loc[
-            transactions["Type"] == "Income",
-            "Amount"
-        ].sum()
+    col1, col2, col3 = st.columns(3)
 
-        total_expenses = transactions.loc[
-            transactions["Type"] == "Expense",
-            "Amount"
-        ].sum()
-
-        balance = total_income - total_expenses
-
-    # --------------------------------------------------------
-    # FINANCIAL OVERVIEW CARDS
-    # --------------------------------------------------------
-
-    st.subheader("Your Financial Overview")
-
-    col1, col2, col3 = st.columns(3, gap="medium")
-
-    with col1:
-        with st.container(border=True):
-            st.metric(
-                "Total Income",
-                money(total_income)
-            )
-
-    with col2:
-        with st.container(border=True):
-            st.metric(
-                "Total Expenses",
-                money(total_expenses)
-            )
-
-    with col3:
-        with st.container(border=True):
-            st.metric(
-                "Available Balance",
-                money(balance)
-            )
-
-    # --------------------------------------------------------
-    # EXPENSE BREAKDOWN AND FINANCIAL SUMMARY
-    # --------------------------------------------------------
-
-    st.divider()
-
-    left, right = st.columns(
-        [1.2, 1],
-        gap="large"
+    col1.metric(
+        "Total Income",
+        money(total_income)
     )
 
-    # EXPENSE BREAKDOWN
+    col2.metric(
+        "Total Expenses",
+        money(total_expenses)
+    )
+
+    col3.metric(
+        "Available Balance",
+        money(balance)
+    )
+
+    left, right = st.columns(2)
 
     with left:
 
         with st.container(border=True):
 
+            st.subheader("Quick Actions")
+
+            st.caption("Choose an action to get started.")
+
+            c1, c2 = st.columns(2)
+
+            c1.button(
+                "➕ Add Income",
+                width="stretch",
+                key="quick_income",
+                on_click=navigate_to,
+                args=("Income & Expenses", "Income")
+            )
+
+            c2.button(
+                "➖ Add Expense",
+                width="stretch",
+                key="quick_expense",
+                on_click=navigate_to,
+                args=("Income & Expenses", "Expense")
+            )
+
+            c1.button(
+                "📊 Set Budget",
+                width="stretch",
+                key="quick_budget",
+                on_click=navigate_to,
+                args=("Budget Planner",)
+            )
+
+            c2.button(
+                "🎯 Set Goal",
+                width="stretch",
+                key="quick_goal",
+                on_click=navigate_to,
+                args=("Financial Goals",)
+            )
+
+            st.button(
+                "🤖 Ask AI Money Coach",
+                width="stretch",
+                type="primary",
+                key="quick_ai",
+                on_click=navigate_to,
+                args=("AI Money Coach",)
+            )
+
+    with right:
+
+        with st.container(border=True):
+
             st.subheader("Expense Breakdown")
 
-            expense_data = (
-                transactions[
-                    transactions["Type"] == "Expense"
-                ].copy()
-                if not transactions.empty
-                else pd.DataFrame()
-            )
+            expense_data = transactions[
+                transactions["Type"] == "Expense"
+            ]
 
             if not expense_data.empty:
 
@@ -636,27 +1020,14 @@ if page == "Dashboard":
                     category_summary,
                     names="Category",
                     values="Amount",
-                    hole=0.55
+                    hole=0.6
                 )
 
                 fig.update_layout(
-                    height=210,
-                    margin=dict(
-                        l=5,
-                        r=5,
-                        t=10,
-                        b=5
-                    ),
-                    paper_bgcolor="#FFFFFF",
-                    plot_bgcolor="#FFFFFF",
-                    font_color="#14243A",
-                    legend=dict(
-                        orientation="h",
-                        yanchor="top",
-                        y=-0.05,
-                        xanchor="center",
-                        x=0.5
-                    )
+                    height=185,
+                    margin=dict(l=5, r=5, t=5, b=5),
+                    paper_bgcolor="rgba(0,0,0,0)",
+                    legend=dict(font=dict(size=10))
                 )
 
                 fig.update_traces(
@@ -672,69 +1043,20 @@ if page == "Dashboard":
 
             else:
 
-                st.info(
-                    "Add expense transactions to view your spending breakdown."
-                )
-        # FINANCIAL SUMMARY
+                st.info("No expenses recorded yet.")
 
-    with right:
-
-        with st.container(border=True):
-
-            st.subheader("Financial Summary")
-
-            st.caption(
-                "Your overall recorded financial position"
-            )
-
-            # Income
-            label_col, value_col = st.columns([1, 1])
-
-            with label_col:
-                st.caption("Income Recorded")
-
-            with value_col:
-                st.markdown(
-                    f"**{money(total_income)}**"
+                st.caption(
+                    "Click Add Expense to record your first expense."
                 )
 
-            st.divider()
-
-            # Expenses
-            label_col, value_col = st.columns([1, 1])
-
-            with label_col:
-                st.caption("Expenses Recorded")
-
-            with value_col:
-                st.markdown(
-                    f"**{money(total_expenses)}**"
-                )
-
-            st.divider()
-
-            # Remaining Balance
-            label_col, value_col = st.columns([1, 1])
-
-            with label_col:
-                st.caption("Remaining Balance")
-
-            with value_col:
-                st.markdown(
-                    f"**{money(balance)}**"
-                )
-
-    # --------------------------------------------------------
-    # RECENT TRANSACTIONS
-    # --------------------------------------------------------
-
-    st.divider()
-
-    with st.expander("View Recent Transactions"):
+    with st.expander("📋 Recent Transactions"):
 
         if not transactions.empty:
 
-            recent = transactions.head(5).copy()
+            recent = transactions.sort_values(
+                "Date",
+                ascending=False
+            ).head(5).copy()
 
             recent["Date"] = pd.to_datetime(
                 recent["Date"],
@@ -742,29 +1064,16 @@ if page == "Dashboard":
             ).dt.strftime("%d-%m-%Y")
 
             st.dataframe(
-                recent.drop(
-                    columns=["id"],
-                    errors="ignore"
-                ),
-                use_container_width=True,
-                hide_index=True
+                recent.drop(columns=["id"], errors="ignore"),
+                width="stretch",
+                hide_index=True,
+                height=210
             )
 
         else:
 
             st.info("No transactions recorded yet.")
 
-    # --------------------------------------------------------
-    # DASHBOARD FOOTER
-    # --------------------------------------------------------
-
-    st.markdown(
-        '<div class="moneymentor-footer">'
-        'MoneyMentor provides educational financial-wellbeing support, '
-        'not professional financial advice.'
-        '</div>',
-        unsafe_allow_html=True
-    )
 
 # =====================================================
 # INCOME AND EXPENSES
@@ -773,6 +1082,10 @@ if page == "Dashboard":
 elif page == "Income & Expenses":
 
     st.title("Income & Expenses")
+
+    if st.session_state.pop("transaction_saved", False):
+        st.success("Transaction saved successfully!")
+        st.toast("Transaction saved successfully!", icon="✅")
 
     st.caption(
         "Record your income and expenses to understand your cash flow."
@@ -851,9 +1164,7 @@ elif page == "Income & Expenses":
 
                     if saved:
 
-                        st.success(
-                            "Transaction saved successfully!"
-                        )
+                        st.session_state["transaction_saved"] = True
 
                         st.rerun()
 
@@ -1213,71 +1524,92 @@ elif page == "Statement Analyzer":
 # PART 2: BUDGET PLANNER
 # ============================================================
 
+
 elif page == "Budget Planner":
 
     st.title("Budget Planner")
 
-    st.write(
-        "Set monthly spending limits and compare your actual expenses "
-        "with your planned budget."
+    st.caption(
+        "Plan your monthly spending and track your expenses."
     )
 
-    selected_month = st.date_input(
-        "Select Month",
-        value=date.today().replace(day=1),
-        key="budget_selected_month"
-    ).strftime("%Y-%m")
+    if st.session_state.pop("budget_deleted", False):
+        st.success("Budget deleted successfully!")
+        st.toast("Budget deleted successfully!", icon="✅")
 
-    st.divider()
+    # SET MONTHLY BUDGET
 
-    # --------------------------------------------------------
-    # Add or Update Budget
-    # --------------------------------------------------------
+    with st.container(border=True):
 
-    st.subheader("Set Monthly Budget")
+        st.subheader("Set Monthly Budget")
 
-    with st.form("add_budget_form"):
+        selected_month = st.date_input(
+            "Select Month",
+            value=date.today().replace(day=1),
+            key="budget_selected_month"
+        ).strftime("%Y-%m")
 
-        budget_category = st.selectbox(
-            "Select Expense Category",
-            EXPENSE_CATEGORIES
-        )
+        with st.form("add_budget_form"):
 
-        budget_amount = st.number_input(
-            "Monthly Budget Amount (₹)",
-            min_value=1.0,
-            step=100.0
-        )
+            c1, c2 = st.columns(2)
 
-        budget_submitted = st.form_submit_button(
-            "Save Budget"
-        )
+            with c1:
 
-        if budget_submitted:
-
-            try:
-
-                add_budget(
-                    selected_month,
-                    budget_category,
-                    float(budget_amount)
+                budget_category = st.selectbox(
+                    "Expense Category",
+                    EXPENSE_CATEGORIES
                 )
 
-                st.success(
-                    f"Budget saved for {budget_category}."
+            with c2:
+
+                budget_amount = st.number_input(
+                    "Monthly Budget Amount (₹)",
+                    min_value=1.0,
+                    value=None,
+                    placeholder="Enter budget amount",
+                    step=100.0
                 )
 
-            except Exception as error:
+            budget_submitted = st.form_submit_button(
+                "Save Budget",
+                type="primary",
+                width="stretch"
+            )
 
-                st.error(
-                    f"Unable to save budget: {error}"
-                )
+            if budget_submitted:
 
-    st.divider()
+                if budget_amount is None:
 
-    # --------------------------------------------------------
-    # Retrieve Budget and Monthly Expenses
-    # --------------------------------------------------------
+                    st.warning(
+                        "Please enter a budget amount."
+                    )
+
+                else:
+
+                    try:
+
+                        add_budget(
+                            selected_month,
+                            budget_category,
+                            float(budget_amount)
+                        )
+
+                        st.success(
+                            f"Budget saved for {budget_category}!"
+                        )
+
+                        st.toast(
+                            "Budget saved successfully!",
+                            icon="✅"
+                        )
+
+                    except Exception as error:
+
+                        st.error(
+                            f"Unable to save budget: {error}"
+                        )
+
+    # RETRIEVE MONTHLY DATA
 
     monthly_budgets = get_budgets(selected_month)
 
@@ -1298,323 +1630,482 @@ elif page == "Budget Planner":
         ).fillna(0)
 
         monthly_expenses = monthly_expenses[
-            (monthly_expenses["Date"].dt.strftime("%Y-%m") == selected_month)
+            (
+                monthly_expenses["Date"].dt.strftime("%Y-%m")
+                == selected_month
+            )
             & (monthly_expenses["type"] == "Expense")
         ]
 
-    st.subheader("Monthly Budget Overview")
+    # CALCULATE BUDGET SUMMARY
 
-    if monthly_budgets:
+    comparison_data = []
 
-        budget_total = sum(
-            float(item["amount"])
-            for item in monthly_budgets
-        )
+    for item in monthly_budgets:
 
-        spent_total = 0
+        category = item["category"]
+        budget = float(item["amount"])
 
-        for item in monthly_budgets:
+        spent = 0.0
 
-            category_spent = 0
+        if not monthly_expenses.empty:
 
-            if not monthly_expenses.empty:
-
-                category_spent = monthly_expenses.loc[
-                    monthly_expenses["category"] == item["category"],
+            spent = float(
+                monthly_expenses.loc[
+                    monthly_expenses["category"] == category,
                     "amount"
                 ].sum()
+            )
 
-            spent_total += category_spent
+        remaining = budget - spent
 
-        remaining_total = budget_total - spent_total
-
-        col1, col2, col3 = st.columns(3)
-
-        col1.metric(
-            "Total Budget",
-            money(budget_total)
+        percentage = (
+            spent / budget * 100
+            if budget > 0
+            else 0
         )
 
-        col2.metric(
-            "Total Spent",
-            money(spent_total)
-        )
+        if percentage > 100:
+            status = "Overspent"
 
-        col3.metric(
-            "Remaining Budget",
-            money(remaining_total),
-            delta=money(remaining_total)
-        )
+        elif percentage >= 80:
+            status = "Near Limit"
 
-        st.divider()
+        else:
+            status = "Within Budget"
 
-        st.subheader("Category-wise Budget Tracking")
+        comparison_data.append({
+            "Category": category,
+            "Budget": budget,
+            "Spent": spent,
+            "Remaining": remaining,
+            "Usage": percentage,
+            "Status": status
+        })
 
-        comparison_data = []
+    budget_total = sum(
+        item["Budget"]
+        for item in comparison_data
+    )
 
-        for item in monthly_budgets:
+    spent_total = sum(
+        item["Spent"]
+        for item in comparison_data
+    )
 
-            category = item["category"]
+    remaining_total = budget_total - spent_total
 
-            budget = float(item["amount"])
+    # OVERVIEW CARDS
 
-            spent = 0
+    st.subheader("Monthly Budget Overview")
 
-            if not monthly_expenses.empty:
+    c1, c2, c3 = st.columns(3)
 
-                spent = float(
-                    monthly_expenses.loc[
-                        monthly_expenses["category"] == category,
-                        "amount"
-                    ].sum()
-                )
+    c1.metric(
+        "Total Budget",
+        money(budget_total)
+    )
 
-            remaining = budget - spent
+    c2.metric(
+        "Spent in Budgeted Categories",
+        money(spent_total)
+    )
 
-            percentage = (
-                (spent / budget) * 100
-                if budget > 0
-                else 0
-            )
+    c3.metric(
+        "Remaining Budget",
+        money(remaining_total)
+    )
 
-            comparison_data.append({
-                "Category": category,
-                "Budget": budget,
-                "Spent": spent,
-                "Remaining": remaining
-            })
-
-            st.markdown(f"**{category}**")
-
-            col1, col2, col3 = st.columns(3)
-
-            col1.metric(
-                "Budget",
-                money(budget)
-            )
-
-            col2.metric(
-                "Spent",
-                money(spent)
-            )
-
-            col3.metric(
-                "Remaining",
-                money(remaining)
-            )
-
-            st.progress(
-                min(percentage / 100, 1.0)
-            )
-
-            if percentage > 100:
-
-                st.error(
-                    f"You exceeded your {category} budget by "
-                    f"{money(abs(remaining))}."
-                )
-
-            elif percentage >= 80:
-
-                st.warning(
-                    f"You have used {percentage:.1f}% of your "
-                    f"{category} budget. Be careful with further spending."
-                )
-
-            else:
-
-                st.success(
-                    f"You have used {percentage:.1f}% of your "
-                    f"{category} budget."
-                )
-
-            st.divider()
-
-        # ----------------------------------------------------
-        # Budget Comparison Chart
-        # ----------------------------------------------------
+    if comparison_data:
 
         comparison_df = pd.DataFrame(comparison_data)
 
-        st.subheader("Budget vs Actual Spending")
-
-        comparison_chart = comparison_df.melt(
-            id_vars="Category",
-            value_vars=["Budget", "Spent"],
-            var_name="Type",
-            value_name="Amount"
+        left, right = st.columns(
+            [1.2, 1],
+            gap="medium"
         )
 
-        fig = px.bar(
-            comparison_chart,
-            x="Category",
-            y="Amount",
-            color="Type",
-            barmode="group",
-            title="Monthly Budget Comparison"
-        )
+        # CATEGORY TRACKING
 
-        st.plotly_chart(
-            fig,
-            use_container_width=True
-        )
+        with left:
 
-        # ----------------------------------------------------
-        # Delete Budget
-        # ----------------------------------------------------
+            with st.container(border=True):
 
-        st.subheader("Manage Budgets")
+                st.subheader("Budget Tracking")
 
-        budget_options = {
-            f"{item['category']} - {money(item['amount'])}": item["id"]
-            for item in monthly_budgets
-        }
+                display_df = comparison_df.copy()
 
-        selected_budget_label = st.selectbox(
-            "Select a budget to delete",
-            list(budget_options.keys()),
-            key="delete_budget_selection"
-        )
+                display_df["Usage"] = (
+                    display_df["Usage"]
+                    .clip(lower=0, upper=100)
+                )
 
-        if st.button(
-            "Delete Selected Budget",
-            key="delete_selected_budget"
-        ):
+                for column in [
+                    "Budget",
+                    "Spent",
+                    "Remaining"
+                ]:
 
-            delete_budget(
-                budget_options[selected_budget_label]
+                    display_df[column] = (
+                        display_df[column].apply(money)
+                    )
+
+                st.dataframe(
+                    display_df,
+                    width="stretch",
+                    hide_index=True,
+                    height=min(
+                        300,
+                        38 + len(display_df) * 36
+                    ),
+                    column_config={
+                        "Usage": st.column_config.ProgressColumn(
+                            "Usage",
+                            format="%.0f%%",
+                            min_value=0,
+                            max_value=100
+                        )
+                    }
+                )
+
+                for item in comparison_data:
+
+                    if item["Usage"] > 100:
+
+                        st.error(
+                            f'{item["Category"]}: '
+                            f'Overspent by '
+                            f'{money(abs(item["Remaining"]))}.'
+                        )
+
+                    elif item["Usage"] >= 80:
+
+                        st.warning(
+                            f'{item["Category"]}: '
+                            f'{item["Usage"]:.1f}% used.'
+                        )
+
+                if all(
+                    item["Usage"] < 80
+                    for item in comparison_data
+                ):
+
+                    st.success(
+                        "All categories are within budget."
+                    )
+
+        # COMPACT COMPARISON CHART
+
+        with right:
+
+            with st.container(border=True):
+
+                st.subheader("Budget vs Spending")
+
+                comparison_chart = comparison_df.melt(
+                    id_vars="Category",
+                    value_vars=["Budget", "Spent"],
+                    var_name="Type",
+                    value_name="Amount"
+                )
+
+                fig = px.bar(
+                    comparison_chart,
+                    x="Category",
+                    y="Amount",
+                    color="Type",
+                    barmode="group",
+                    color_discrete_map={
+                        "Budget": "#2563EB",
+                        "Spent": "#93C5FD"
+                    }
+                )
+
+                fig.update_layout(
+                    height=230,
+                    margin=dict(
+                        l=10,
+                        r=10,
+                        t=10,
+                        b=10
+                    ),
+                    paper_bgcolor="rgba(0,0,0,0)",
+                    plot_bgcolor="rgba(0,0,0,0)",
+                    font_color="#173C83",
+                    xaxis_title=None,
+                    yaxis_title="Amount (₹)",
+                    legend=dict(
+                        orientation="h",
+                        y=1.12,
+                        x=0,
+                        title=None
+                    )
+                )
+
+                st.plotly_chart(
+                    fig,
+                    width="stretch",
+                    config={
+                        "displayModeBar": False
+                    }
+                )
+
+        # MANAGE BUDGETS
+
+        with st.expander("Manage Budgets"):
+
+            budget_options = {
+                f"{item['category']} - {money(item['amount'])}":
+                item["id"]
+                for item in monthly_budgets
+            }
+
+            selected_budget_label = st.selectbox(
+                "Select a budget to delete",
+                list(budget_options.keys()),
+                key="delete_budget_selection"
             )
 
-            st.success("Budget deleted successfully.")
+            confirm_delete = st.checkbox(
+                "Confirm budget deletion",
+                key="confirm_budget_deletion"
+            )
 
-            st.rerun()
+            if st.button(
+                "Delete Selected Budget",
+                key="delete_selected_budget",
+                disabled=not confirm_delete
+            ):
 
-    else:
+                try:
 
-        st.info(
-            "No budgets have been created for this month. "
-            "Use the form above to set your first monthly budget."
-        )
+                    delete_budget(
+                        budget_options[selected_budget_label]
+                    )
 
-    st.divider()
+                    st.session_state["budget_deleted"] = True
 
-    # --------------------------------------------------------
-    # Monthly Expense History
-    # --------------------------------------------------------
+                    st.rerun()
 
-    st.subheader("Monthly Expense History")
+                except Exception as error:
 
-    if not monthly_expenses.empty:
-
-        history = (
-            monthly_expenses.groupby("category")["amount"]
-            .sum()
-            .reset_index()
-            .rename(columns={
-                "category": "Category",
-                "amount": "Total Expenses"
-            })
-        )
-
-        history["Total Expenses"] = history[
-            "Total Expenses"
-        ].apply(money)
-
-        st.dataframe(
-            history,
-            use_container_width=True,
-            hide_index=True
-        )
+                    st.error(
+                        f"Unable to delete budget: {error}"
+                    )
 
     else:
 
         st.info(
-            "No expense transactions are recorded for the selected month."
+            "No budgets created for this month. "
+            "Use the form above to create your first budget."
         )
+
+    # MONTHLY EXPENSE HISTORY
+
+    with st.expander("Monthly Expense History"):
+
+        if not monthly_expenses.empty:
+
+            history = (
+                monthly_expenses.groupby("category")["amount"]
+                .sum()
+                .reset_index()
+                .rename(columns={
+                    "category": "Category",
+                    "amount": "Total Expenses"
+                })
+            )
+
+            history["Total Expenses"] = (
+                history["Total Expenses"].apply(money)
+            )
+
+            st.dataframe(
+                history,
+                width="stretch",
+                hide_index=True
+            )
+
+        else:
+
+            st.info(
+                "No expense transactions recorded "
+                "for the selected month."
+            )
+
+
+# =====================================================
+# FINANCIAL GOALS
+# =====================================================
+
+
 elif page == "Financial Goals":
+
+
+    st.markdown("""
+    <style>
+
+    [data-testid="stMainBlockContainer"],
+    [data-testid="stMain"] .block-container {
+        padding-top: 2.5rem !important;
+        padding-bottom: 0.5rem !important;
+    }
+
+    [data-testid="stMain"] [data-testid="stVerticalBlock"] {
+        gap: 0.6rem !important;
+    }
+
+    [data-testid="stMain"] [data-testid="stForm"] {
+        padding: 0.6rem !important;
+        border: none !important;
+    }
+
+    [data-testid="stMain"] h1 {
+        padding-bottom: 0.2rem !important;
+    }
+
+    [data-testid="stMain"] h3 {
+        padding-top: 0.2rem !important;
+        padding-bottom: 0.2rem !important;
+    }
+
+    [data-testid="stMain"] .moneymentor-footer {
+        margin-top: 5px !important;
+        padding: 5px !important;
+    }
+
+    </style>
+    """, unsafe_allow_html=True)
 
     st.title("Financial Goals")
 
-    st.write(
-        "Create savings goals, track your progress and plan "
-        "how much you need to save."
+    st.caption(
+        "Set savings goals, track your progress and plan your future."
     )
 
-    # =================================================
+    notification = st.session_state.pop(
+        "goal_notification", None
+    )
+
+    if notification:
+
+        st.success(notification)
+        st.toast(notification, icon="✅")
+
+
     # CREATE FINANCIAL GOAL
-    # =================================================
 
-    st.subheader("Create a New Goal")
+    with st.expander(
+        "➕ Create a New Goal",
+        expanded=False
+    ):
 
-    with st.form("add_financial_goal"):
-
-        goal_name = st.text_input(
-            "Goal Name",
-            placeholder="Example: Buy a Laptop"
+        form_version = st.session_state.get(
+            "goal_form_version", 0
         )
 
-        goal_amount = st.number_input(
-            "Target Amount (₹)",
-            min_value=1.0,
-            step=500.0
-        )
+        with st.form(
+            f"add_financial_goal_{form_version}"
+        ):
 
-        current_savings = st.number_input(
-            "Already Saved (₹)",
-            min_value=0.0,
-            step=500.0
-        )
+            c1, c2 = st.columns(2)
 
-        target_date = st.date_input(
-            "Target Date",
-            min_value=date.today()
-        )
+            with c1:
 
-        goal_submitted = st.form_submit_button(
-            "Create Goal",
-            width="stretch"
-        )
-
-        if goal_submitted:
-
-            if not goal_name.strip():
-
-                st.error("Please enter a goal name.")
-
-            elif current_savings > goal_amount:
-
-                st.error(
-                    "Current savings cannot be greater "
-                    "than the target amount."
+                goal_name = st.text_input(
+                    "Goal Name",
+                    placeholder="Example: Buy a Laptop"
                 )
 
-            else:
-
-                add_goal(
-                    goal_name.strip(),
-                    float(goal_amount),
-                    float(current_savings),
-                    target_date
+                goal_amount = st.number_input(
+                    "Target Amount (₹)",
+                    min_value=1.0,
+                    value=None,
+                    placeholder="Enter target amount",
+                    step=500.0
                 )
 
-                st.success(
-                    "Your financial goal has been saved successfully."
+            with c2:
+
+                target_date = st.date_input(
+                    "Target Date",
+                    value=date.today(),
+                    min_value=date.today()
                 )
 
-    st.divider()
+                current_savings = st.number_input(
+                    "Already Saved (₹)",
+                    min_value=0.0,
+                    value=None,
+                    placeholder="Enter saved amount (optional)",
+                    step=500.0
+                )
 
-    # =================================================
-    # LOAD SAVED GOALS FROM DATABASE
-    # =================================================
+            goal_submitted = st.form_submit_button(
+                "Create Goal",
+                type="primary",
+                width="stretch"
+            )
+
+            if goal_submitted:
+
+                saved_amount = (
+                    current_savings
+                    if current_savings is not None
+                    else 0.0
+                )
+
+                if not goal_name.strip():
+
+                    st.warning(
+                        "Please enter a goal name."
+                    )
+
+                elif goal_amount is None:
+
+                    st.warning(
+                        "Please enter a target amount."
+                    )
+
+                elif saved_amount > goal_amount:
+
+                    st.error(
+                        "Current savings cannot be greater "
+                        "than the target amount."
+                    )
+
+                else:
+
+                    try:
+
+                        add_goal(
+                            goal_name.strip(),
+                            float(goal_amount),
+                            float(saved_amount),
+                            target_date
+                        )
+
+                    except Exception as error:
+
+                        st.error(
+                            f"Unable to create goal: {error}"
+                        )
+
+                    else:
+
+                        st.session_state[
+                            "goal_notification"
+                        ] = "Financial goal created successfully!"
+
+                        st.session_state[
+                            "goal_form_version"
+                        ] = form_version + 1
+
+                        st.rerun()
+
+    # LOAD SAVED GOALS
 
     goals = get_goals()
-
-    st.subheader("Financial Goals Overview")
-
-    total_target = sum(
-        float(goal["target"])
-        for goal in goals
-    )
 
     total_saved = sum(
         float(goal["saved"])
@@ -1623,30 +2114,33 @@ elif page == "Financial Goals":
 
     completed_goals = sum(
         1 for goal in goals
-        if goal["saved"] >= goal["target"]
+        if float(goal["saved"]) >= float(goal["target"])
     )
 
-    col1, col2, col3 = st.columns(3)
+    # OVERVIEW CARDS
 
-    with col1:
-        with st.container(border=True):
-            st.metric("Total Goals", len(goals))
+    st.subheader("Financial Goals Overview")
 
-    with col2:
-        with st.container(border=True):
-            st.metric("Total Savings", money(total_saved))
+    c1, c2, c3 = st.columns(3)
 
-    with col3:
-        with st.container(border=True):
-            st.metric("Completed Goals", completed_goals)
+    c1.metric(
+        "Total Goals",
+        len(goals)
+    )
 
-    st.divider()
+    c2.metric(
+        "Total Savings",
+        money(total_saved)
+    )
+
+    c3.metric(
+        "Completed Goals",
+        completed_goals
+    )
+
+    # DISPLAY FINANCIAL GOALS
 
     st.subheader("My Financial Goals")
-
-    # =================================================
-    # DISPLAY SAVED GOALS
-    # =================================================
 
     if goals:
 
@@ -1654,90 +2148,82 @@ elif page == "Financial Goals":
 
             goal_id = goal["id"]
 
+            target = float(goal["target"])
+            saved = float(goal["saved"])
+
+            remaining = max(target - saved, 0)
+
+            progress = (
+                saved / target
+                if target > 0
+                else 0
+            )
+
+            deadline = datetime.strptime(
+                goal["date"],
+                "%Y-%m-%d"
+            ).date()
+
+            days_remaining = (
+                deadline - date.today()
+            ).days
+
             with st.container(border=True):
 
-                st.markdown(f"### {goal['name']}")
-
-                target = float(goal["target"])
-
-                saved = float(goal["saved"])
-
-                remaining = max(target - saved, 0)
-
-                progress = (
-                    saved / target
-                    if target > 0
-                    else 0
+                st.markdown(
+                    f"**🎯 {goal['name']}**"
                 )
 
-                col1, col2, col3 = st.columns(3)
+                c1, c2, c3 = st.columns(3)
 
-                col1.metric(
-                    "Target Amount",
-                    money(target)
-                )
+                with c1:
 
-                col2.metric(
-                    "Amount Saved",
-                    money(saved)
-                )
+                    st.caption("Target Amount")
+                    st.write(money(target))
 
-                col3.metric(
-                    "Remaining Amount",
-                    money(remaining)
-                )
+                with c2:
+
+                    st.caption("Amount Saved")
+                    st.write(money(saved))
+
+                with c3:
+
+                    st.caption("Remaining Amount")
+                    st.write(money(remaining))
 
                 st.progress(
-                    min(progress, 1.0)
+                    max(0.0, min(progress, 1.0)),
+                    text=f"{progress * 100:.1f}% completed"
                 )
 
                 st.caption(
-                    f"Completed: {progress * 100:.1f}%"
-                )
-
-                # =====================================
-                # SAVINGS PLAN
-                # =====================================
-
-                deadline = datetime.strptime(
-                    goal["date"],
-                    "%Y-%m-%d"
-                ).date()
-
-                days_remaining = (
-                    deadline - date.today()
-                ).days
-
-                st.write(
-                    f"**Target Date:** "
+                    f"Target Date: "
                     f"{deadline.strftime('%d-%m-%Y')}"
                 )
+
+                # SAVINGS PLAN
 
                 if remaining <= 0:
 
                     st.success(
-                        "Congratulations! You have achieved your goal."
+                        "Congratulations! Goal achieved."
                     )
 
                 elif days_remaining > 0:
 
-                    months_remaining = max(
-                        days_remaining / 30.44,
-                        1 / 30.44
-                    )
-
-                    monthly_savings = (
-                        remaining / months_remaining
-                    )
-
-                    st.info(
-                        f"Days remaining: {days_remaining}"
-                    )
-
                     if days_remaining >= 30:
 
-                        st.write(
-                            "**Recommended Monthly Savings:** "
+                        months_remaining = (
+                            days_remaining / 30.44
+                        )
+
+                        monthly_savings = (
+                            remaining / months_remaining
+                        )
+
+                        st.info(
+                            f"{days_remaining} days remaining | "
+                            f"Estimated monthly savings: "
                             f"{money(monthly_savings)}"
                         )
 
@@ -1747,8 +2233,9 @@ elif page == "Financial Goals":
                             remaining / days_remaining
                         )
 
-                        st.write(
-                            "**Recommended Daily Savings:** "
+                        st.info(
+                            f"{days_remaining} days remaining | "
+                            f"Estimated daily savings: "
                             f"{money(daily_savings)}"
                         )
 
@@ -1761,82 +2248,160 @@ elif page == "Financial Goals":
                 else:
 
                     st.warning(
-                        "Your target date has passed. "
+                        "Target date has passed. "
                         "Review your savings plan."
                     )
 
-                # =====================================
-                # UPDATE GOAL PROGRESS
-                # =====================================
+                # MANAGE INDIVIDUAL GOAL
 
-                with st.form(
-                    f"update_goal_{goal_id}"
+                with st.expander(
+                    f"Manage {goal['name']}"
                 ):
 
-                    updated_savings = st.number_input(
-                        "Update Your Total Savings (₹)",
-                        min_value=0.0,
-                        max_value=target,
-                        value=min(saved, target),
-                        step=100.0,
-                        key=f"goal_savings_{goal_id}"
-                    )
+                    with st.form(
+                        f"update_goal_{goal_id}"
+                    ):
 
-                    update_submitted = (
-                        st.form_submit_button(
-                            "Update Progress"
-                        )
-                    )
-
-                    if update_submitted:
-
-                        update_goal(
-                            goal_id,
-                            float(updated_savings)
+                        st.caption(
+                            f"Current savings: {money(saved)}"
                         )
 
-                        st.rerun()
+                        updated_savings = st.number_input(
+                            "New Total Savings (₹)",
+                            min_value=0.0,
+                            max_value=target,
+                            value=None,
+                            placeholder="Enter updated total savings",
+                            step=100.0,
+                            key=f"goal_savings_{goal_id}"
+                        )
 
-                # =====================================
-                # DELETE GOAL
-                # =====================================
+                        update_submitted = (
+                            st.form_submit_button(
+                                "Update Progress",
+                                type="primary",
+                                width="stretch"
+                            )
+                        )
 
-                if st.button(
-                    "Delete Goal",
-                    key=f"delete_goal_{goal_id}"
-                ):
+                        if update_submitted:
 
-                    delete_goal(goal_id)
+                            if updated_savings is None:
 
-                    st.rerun()
+                                st.warning(
+                                    "Please enter your total savings."
+                                )
+
+                            else:
+
+                                try:
+
+                                    update_goal(
+                                        goal_id,
+                                        float(updated_savings)
+                                    )
+
+                                    st.session_state[
+                                        "goal_notification"
+                                    ] = "Goal progress updated successfully!"
+
+                                    st.rerun()
+
+                                except Exception as error:
+
+                                    st.error(
+                                        f"Unable to update goal: {error}"
+                                    )
+
+                    confirm_delete = st.checkbox(
+                        "Confirm goal deletion",
+                        key=f"confirm_goal_delete_{goal_id}"
+                    )
+
+                    if st.button(
+                        "Delete Goal",
+                        key=f"delete_goal_{goal_id}",
+                        disabled=not confirm_delete,
+                        width="stretch"
+                    ):
+
+                        try:
+
+                            delete_goal(goal_id)
+
+                            st.session_state[
+                                "goal_notification"
+                            ] = "Goal deleted successfully!"
+
+                            st.rerun()
+
+                        except Exception as error:
+
+                            st.error(
+                                f"Unable to delete goal: {error}"
+                            )
 
     else:
 
         st.info(
-            "You have not created any financial goals yet. "
-            "Create your first goal using the form above."
+            "No financial goals created yet. "
+            "Create your first savings goal above."
         )
 
     st.caption(
-        "Savings estimates are for educational purposes "
-        "and do not include interest or inflation."
+        "Savings estimates are educational and "
+        "do not include interest or inflation."
     )
-                     
+
+
+# =====================================================
+# EMERGENCY FUND
+# =====================================================
+
 
 elif page == "Emergency Fund":
 
+    st.markdown("""
+    <style>
+    [data-testid="stMainBlockContainer"],
+    [data-testid="stMain"] .block-container {
+        padding-top: 2.5rem !important;
+        padding-bottom: 0.5rem !important;
+    }
+
+    [data-testid="stMain"] [data-testid="stVerticalBlock"] {
+        gap: 0.7rem !important;
+    }
+
+    [data-testid="stMain"] [data-testid="stForm"] {
+        border: none !important;
+        padding: 0.5rem !important;
+    }
+
+    [data-testid="stMain"] h1,
+    [data-testid="stMain"] h3 {
+        padding-bottom: 0.2rem !important;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+
     st.title("Emergency Fund Planner")
 
-    st.write(
-        "Build a financial safety fund to manage unexpected "
-        "expenses such as medical bills, job loss or urgent repairs."
+    st.caption(
+        "Build your financial safety fund for unexpected expenses."
     )
 
-    # =================================================
-    # LOAD EXISTING PLAN FROM DATABASE
-    # =================================================
+    notification = st.session_state.pop(
+        "emergency_notification", None
+    )
 
-    plan = get_emergency_plan()
+    if notification:
+        st.success(notification)
+        st.toast(notification, icon="✅")
+
+    # LOAD EXISTING PLAN
+
+    plan = get_emergency_plan() or {}
 
     coverage_options = [3, 4, 5, 6, 9, 12]
 
@@ -1848,276 +2413,300 @@ elif page == "Emergency Fund":
         else 3
     )
 
-    # =================================================
-    # EMERGENCY FUND FORM
-    # =================================================
+    form_title = (
+        "✏️ Update Emergency Fund Plan"
+        if plan
+        else "➕ Create Emergency Fund Plan"
+    )
 
-    st.subheader("Calculate Your Emergency Fund Target")
+    # CREATE OR UPDATE PLAN
 
-    with st.form("emergency_fund_form"):
+    with st.expander(
+        form_title,
+        expanded=not bool(plan)
+    ):
 
-        essential_expenses = st.number_input(
-            "Monthly Essential Expenses (₹)",
-            min_value=0.0,
-            step=500.0,
-            value=float(
-                plan.get("expenses", 10000.0)
-            )
-        )
+        with st.form("emergency_fund_form"):
 
-        coverage_months = st.selectbox(
-            "How many months of expenses do you want to cover?",
-            coverage_options,
-            index=selected_index
-        )
+            c1, c2 = st.columns(2)
 
-        existing_fund = st.number_input(
-            "Current Emergency Savings (₹)",
-            min_value=0.0,
-            step=500.0,
-            value=float(
-                plan.get("current", 0.0)
-            )
-        )
+            with c1:
 
-        monthly_contribution = st.number_input(
-            "Amount You Can Save Monthly (₹)",
-            min_value=0.0,
-            step=500.0,
-            value=float(
-                plan.get("monthly", 1000.0)
-            )
-        )
-
-        emergency_submitted = st.form_submit_button(
-            "Save Emergency Fund Plan",
-            width="stretch"
-        )
-
-        if emergency_submitted:
-
-            if essential_expenses <= 0:
-
-                st.error(
-                    "Monthly essential expenses must be greater than zero."
+                essential_expenses = st.number_input(
+                    "Monthly Essential Expenses (₹)",
+                    min_value=1.0,
+                    value=(
+                        float(plan["expenses"])
+                        if plan and float(plan["expenses"]) >= 1
+                        else None
+                    ),
+                    placeholder="Enter monthly expenses",
+                    step=500.0
                 )
 
-            else:
-
-                save_emergency_plan(
-                    float(essential_expenses),
-                    int(coverage_months),
-                    float(existing_fund),
-                    float(monthly_contribution)
+                existing_fund = st.number_input(
+                    "Current Emergency Savings (₹)",
+                    min_value=0.0,
+                    value=(
+                        float(plan["current"])
+                        if plan else None
+                    ),
+                    placeholder="Enter current savings (optional)",
+                    step=500.0
                 )
 
-                st.success(
-                    "Emergency fund plan saved successfully."
+            with c2:
+
+                coverage_months = st.selectbox(
+                    "Months of Expenses to Cover",
+                    coverage_options,
+                    index=selected_index,
+                    format_func=lambda x: f"{x} Months"
                 )
 
-    st.divider()
+                monthly_contribution = st.number_input(
+                    "Amount You Can Save Monthly (₹)",
+                    min_value=0.0,
+                    value=(
+                        float(plan["monthly"])
+                        if plan else None
+                    ),
+                    placeholder="Enter monthly savings (optional)",
+                    step=500.0
+                )
 
-    # =================================================
-    # RETRIEVE SAVED PLAN
-    # =================================================
+            emergency_submitted = st.form_submit_button(
+                "Save Emergency Fund Plan",
+                type="primary",
+                width="stretch"
+            )
+
+            if emergency_submitted:
+
+                if essential_expenses is None:
+
+                    st.warning(
+                        "Please enter your monthly essential expenses."
+                    )
+
+                elif essential_expenses <= 0:
+
+                    st.error(
+                        "Monthly expenses must be greater than zero."
+                    )
+
+                else:
+
+                    try:
+
+                        save_emergency_plan(
+                            float(essential_expenses),
+                            int(coverage_months),
+                            float(existing_fund or 0),
+                            float(monthly_contribution or 0)
+                        )
+
+                    except Exception as error:
+
+                        st.error(
+                            f"Unable to save emergency fund: {error}"
+                        )
+
+                    else:
+
+                        st.session_state[
+                            "emergency_notification"
+                        ] = "Emergency fund plan saved successfully!"
+
+                        st.rerun()
+
+    # LOAD SAVED PLAN
 
     plan = get_emergency_plan()
 
     if not plan:
 
         st.info(
-            "Create your emergency fund plan using the form above."
+            "Create your emergency fund plan to start tracking your savings."
         )
 
     else:
 
         expenses = float(plan["expenses"])
-
         months = int(plan["months"])
-
         current_fund = float(plan["current"])
-
         monthly_saving = float(plan["monthly"])
 
         target_fund = expenses * months
 
         remaining_fund = max(
-            target_fund - current_fund,
-            0
+            target_fund - current_fund, 0
         )
 
         progress = (
             current_fund / target_fund
-            if target_fund > 0
-            else 0
+            if target_fund > 0 else 0
         )
 
-        # =============================================
-        # EMERGENCY FUND SUMMARY
-        # =============================================
-
-        st.subheader("Your Emergency Fund Summary")
-
-        col1, col2, col3 = st.columns(3)
-
-        with col1:
-            with st.container(border=True):
-                st.metric(
-                    "Target Fund",
-                    money(target_fund)
-                )
-
-        with col2:
-            with st.container(border=True):
-                st.metric(
-                    "Current Savings",
-                    money(current_fund)
-                )
-
-        with col3:
-            with st.container(border=True):
-                st.metric(
-                    "Amount Remaining",
-                    money(remaining_fund)
-                )
-
-        st.divider()
-
-        # =============================================
-        # PROGRESS TRACKING
-        # =============================================
-
-        st.subheader("Emergency Fund Progress")
-
-        st.progress(
-            min(progress, 1.0)
-        )
-
-        st.caption(
-            f"{min(progress * 100, 100):.1f}% "
-            "of your target is saved."
-        )
+        progress = max(0.0, min(progress, 1.0))
 
         months_covered = (
             current_fund / expenses
-            if expenses > 0
-            else 0
+            if expenses > 0 else 0
         )
 
-        col1, col2 = st.columns(2)
+        # OVERVIEW CARDS
 
-        with col1:
+        st.subheader("Emergency Fund Overview")
+
+        c1, c2, c3 = st.columns(3)
+
+        c1.metric(
+            "Target Fund",
+            money(target_fund)
+        )
+
+        c2.metric(
+            "Current Savings",
+            money(current_fund)
+        )
+
+        c3.metric(
+            "Remaining Amount",
+            money(remaining_fund)
+        )
+
+        # PROGRESS AND SAVINGS PLAN
+
+        left, right = st.columns(2)
+
+        with left:
+
             with st.container(border=True):
-                st.metric(
-                    "Current Expense Coverage",
+
+                st.subheader("Emergency Fund Progress")
+
+                st.progress(
+                    progress,
+                    text=f"{progress * 100:.1f}% completed"
+                )
+
+                st.write(
+                    f"**Current Coverage:** "
                     f"{months_covered:.1f} months"
                 )
 
-        with col2:
-            with st.container(border=True):
-                st.metric(
-                    "Target Expense Coverage",
+                st.write(
+                    f"**Target Coverage:** "
                     f"{months} months"
                 )
 
-        st.divider()
+        with right:
 
-        # =============================================
-        # SAVINGS PLAN
-        # =============================================
+            with st.container(border=True):
 
-        st.subheader("Your Savings Plan")
+                st.subheader("Your Savings Plan")
+
+                st.write(
+                    f"**Monthly Expenses:** "
+                    f"{money(expenses)}"
+                )
+
+                st.write(
+                    f"**Monthly Contribution:** "
+                    f"{money(monthly_saving)}"
+                )
+
+                if remaining_fund <= 0:
+
+                    st.success(
+                        "Congratulations! Target achieved."
+                    )
+
+                elif monthly_saving > 0:
+
+                    months_needed = (
+                        remaining_fund / monthly_saving
+                    )
+
+                    st.info(
+                        f"Estimated completion: "
+                        f"{months_needed:.1f} months."
+                    )
+
+                else:
+
+                    st.warning(
+                        "Set a monthly contribution to estimate completion."
+                    )
+
+    # EDUCATIONAL GUIDELINES
+
+    with st.expander("📘 Emergency Fund Guidelines"):
+
+        st.markdown("**Why is an emergency fund important?**")
 
         st.write(
-            f"**Monthly Essential Expenses:** "
-            f"{money(expenses)}"
+            "It helps you manage unexpected expenses without "
+            "immediately depending on loans or credit cards."
         )
+
+        st.markdown("**How much should I save?**")
 
         st.write(
-            f"**Planned Monthly Contribution:** "
-            f"{money(monthly_saving)}"
+            "Three to six months of essential expenses is a common "
+            "starting guideline. Your target depends on your circumstances."
         )
 
-        if remaining_fund <= 0:
+        st.markdown("**How can I build my emergency fund?**")
 
-            st.success(
-                "Congratulations! You have achieved "
-                "your emergency fund target."
-            )
-
-        elif monthly_saving > 0:
-
-            months_needed = (
-                remaining_fund / monthly_saving
-            )
-
-            st.info(
-                f"At your current saving rate, "
-                f"you may achieve your emergency fund "
-                f"target in approximately "
-                f"{months_needed:.1f} months."
-            )
-
-        else:
-
-            st.warning(
-                "Set a monthly savings contribution "
-                "to estimate your completion time."
-            )
-
-        # =============================================
-        # FINANCIAL EDUCATION
-        # =============================================
-
-        st.divider()
-
-        st.subheader("Emergency Fund Guidelines")
-
-        with st.expander("Why is an emergency fund important?"):
-
-            st.write(
-                "An emergency fund helps you manage unexpected "
-                "expenses without immediately depending on loans "
-                "or credit cards."
-            )
-
-        with st.expander("How much should I save?"):
-
-            st.write(
-                "A common starting guideline is to save three "
-                "to six months of essential living expenses. "
-                "Your ideal target depends on your income stability, "
-                "responsibilities and personal circumstances."
-            )
-
-        with st.expander("How can I build my emergency fund?"):
-
-            st.write(
-                "Start with a manageable monthly contribution, "
-                "review unnecessary expenses and gradually "
-                "increase your savings when affordable."
-            )
+        st.write(
+            "Start with manageable monthly savings and gradually "
+            "increase your contribution when affordable."
+        )
 
     st.caption(
-        "These calculations are educational estimates. "
-        "They do not account for interest, inflation "
-        "or future changes in expenses."
-    ) 
+        "Educational estimates only. Calculations exclude "
+        "interest, inflation and future changes in expenses."
+    )
+
+
+# =====================================================
+# SUBSCRIPTIONS AND DEBT
+# =====================================================
 
 elif page == "Subscriptions & Debt":
 
-    st.title("Subscriptions & Debt Management")
+    st.markdown("""
+        <style>
+        .st-key-commitments_section button[role="tab"][aria-selected="true"] {
+            color: #2563eb !important;
+        }
 
-    st.write(
-        "Track recurring payments, manage outstanding debts "
-        "and identify potential financial risks."
+        .st-key-commitments_section [data-baseweb="tab-highlight"] {
+            background-color: #2563eb !important;
+        }
+        </style>
+    """, unsafe_allow_html=True)
+
+    st.title("Subscriptions & Debt")
+    st.caption(
+        "Manage recurring payments, debts and financial commitments."
     )
+
+    notification = st.session_state.pop(
+        "commitment_notification", None
+    )
+
+    if notification:
+        st.success(notification)
+        st.toast(notification, icon="✅")
 
     subscriptions = get_subscriptions()
     debts = get_debts()
 
     # =================================================
-    # MONTHLY SUBSCRIPTION CALCULATION
+    # MONTHLY CALCULATIONS
     # =================================================
 
     def monthly_subscription_cost(subscription):
@@ -2148,601 +2737,808 @@ elif page == "Subscriptions & Debt":
         for item in debts
     )
 
+    total_commitments = monthly_subscriptions + monthly_debt
+
     # =================================================
     # FINANCIAL OVERVIEW
     # =================================================
 
     st.subheader("Financial Commitments Overview")
 
-    col1, col2, col3 = st.columns(3)
+    c1, c2, c3 = st.columns(3)
 
-    with col1:
-        with st.container(border=True):
-            st.metric(
-                "Monthly Subscriptions",
-                money(monthly_subscriptions)
-            )
+    c1.metric(
+        "Monthly Subscriptions",
+        money(monthly_subscriptions)
+    )
 
-    with col2:
-        with st.container(border=True):
-            st.metric(
-                "Total Outstanding Debt",
-                money(total_debt)
-            )
+    c2.metric(
+        "Total Outstanding Debt",
+        money(total_debt)
+    )
 
-    with col3:
-        with st.container(border=True):
-            st.metric(
-                "Monthly Debt Payments",
-                money(monthly_debt)
-            )
+    c3.metric(
+        "Monthly Debt Payments",
+        money(monthly_debt)
+    )
 
-    st.divider()
+    with st.container(key="commitments_section"):
 
-    subscription_tab, debt_tab, analysis_tab = st.tabs([
-        "Subscriptions",
-        "Debt Management",
-        "Financial Risk Analysis"
-    ])
+        subscription_tab, debt_tab, analysis_tab = st.tabs([
+            "Subscriptions",
+            "Debt Management",
+            "Financial Risk Analysis"
+        ])
 
-    # =================================================
-    # SUBSCRIPTIONS
-    # =================================================
+        # =============================================
+        # SUBSCRIPTIONS
+        # =============================================
 
-    with subscription_tab:
+        with subscription_tab:
 
-        if st.session_state.pop("subscription_saved", False):
-            st.success("Subscription saved successfully!")
+            with st.expander(
+                "➕ Add New Subscription",
+                expanded=False
+            ):
 
-        with st.form("add_subscription_form", clear_on_submit=True):
+                with st.form(
+                    "add_subscription_form",
+                    border=False
+                ):
 
-            subscription_name = st.text_input(
-                "Subscription Name",
-                placeholder="Example: Netflix"
-            )
+                    c1, c2, c3 = st.columns(3)
 
-            subscription_amount = st.number_input(
-                "Subscription Amount (₹)",
-                min_value=1.0,
-                step=50.0
-            )
+                    with c1:
 
-            frequency = st.selectbox(
-                "Payment Frequency",
-                ["Monthly", "Weekly", "Yearly"]
-            )
-
-            submitted = st.form_submit_button(
-                "Save Subscription",
-                width="stretch"
-            )
-
-            if submitted:
-
-                if not subscription_name.strip():
-
-                    st.error(
-                        "Please enter a subscription name."
-                    )
-
-                else:
-                                       duplicate = any(
-                        item["name"].strip().lower()
-                        == subscription_name.strip().lower()
-                        and float(item["amount"]) == float(subscription_amount)
-                        and item["frequency"] == frequency
-                        for item in get_subscriptions()
-                    )
-
-                if duplicate:
-                        st.warning(
-                            "This subscription already exists."
+                        subscription_name = st.text_input(
+                            "Subscription Name",
+                            placeholder="Example: Netflix"
                         )
 
-                else:
-                        add_subscription(
-                            subscription_name.strip(),
-                            subscription_amount,
-                            frequency
+                    with c2:
+
+                        subscription_amount = st.number_input(
+                            "Subscription Amount (₹)",
+                            min_value=1.0,
+                            value=None,
+                            placeholder="Enter amount",
+                            step=50.0
                         )
 
-                        st.session_state["subscription_saved"] = True
-                        st.rerun()
+                    with c3:
 
-        st.divider()
+                        frequency = st.selectbox(
+                            "Payment Frequency",
+                            ["Monthly", "Weekly", "Yearly"]
+                        )
 
-        st.subheader("My Subscriptions")
-
-        if subscriptions:
-
-            for item in subscriptions:
-
-                with st.container(border=True):
-
-                    st.markdown(
-                        f"### {item['name']}"
+                    submitted = st.form_submit_button(
+                        "Save Subscription",
+                        type="primary",
+                        width="stretch"
                     )
 
-                    monthly_cost = (
-                        monthly_subscription_cost(item)
+                    if submitted:
+
+                        if not subscription_name.strip():
+
+                            st.warning(
+                                "Please enter a subscription name."
+                            )
+
+                        elif subscription_amount is None:
+
+                            st.warning(
+                                "Please enter the subscription amount."
+                            )
+
+                        else:
+
+                            duplicate = any(
+                                item["name"].strip().lower()
+                                == subscription_name.strip().lower()
+                                and float(item["amount"])
+                                == float(subscription_amount)
+                                and item["frequency"] == frequency
+                                for item in get_subscriptions()
+                            )
+
+                            if duplicate:
+
+                                st.warning(
+                                    "This subscription already exists."
+                                )
+
+                            else:
+
+                                try:
+
+                                    add_subscription(
+                                        subscription_name.strip(),
+                                        float(subscription_amount),
+                                        frequency
+                                    )
+
+                                    st.session_state[
+                                        "commitment_notification"
+                                    ] = "Subscription saved successfully!"
+
+                                    st.rerun()
+
+                                except Exception as error:
+
+                                    st.error(
+                                        f"Unable to save subscription: {error}"
+                                    )
+
+            st.subheader("My Subscriptions")
+
+            if subscriptions:
+
+                subscription_rows = []
+
+                for item in subscriptions:
+
+                    monthly_cost = monthly_subscription_cost(item)
+
+                    subscription_rows.append({
+                        "Subscription": item["name"],
+                        "Payment Amount": money(item["amount"]),
+                        "Frequency": item["frequency"],
+                        "Monthly Cost": money(monthly_cost),
+                        "Annual Cost": money(monthly_cost * 12)
+                    })
+
+                st.dataframe(
+                    pd.DataFrame(subscription_rows),
+                    hide_index=True,
+                    width="stretch",
+                    height=min(
+                        38 + len(subscription_rows) * 35,
+                        250
+                    )
+                )
+
+                st.info(
+                    "Estimated annual subscription cost: "
+                    f"{money(monthly_subscriptions * 12)}"
+                )
+
+                with st.expander("Manage Subscriptions"):
+
+                    subscription_options = {
+                        f"{item['name']} - "
+                        f"{money(item['amount'])} "
+                        f"({item['frequency']}) "
+                        f"[ID: {item['id']}]": item["id"]
+                        for item in subscriptions
+                    }
+
+                    selected_subscription = st.selectbox(
+                        "Select Subscription",
+                        list(subscription_options.keys()),
+                        key="manage_subscription_selection"
                     )
 
-                    col1, col2, col3 = st.columns(3)
-
-                    col1.metric(
-                        "Payment Amount",
-                        money(item["amount"])
-                    )
-
-                    col2.metric(
-                        "Monthly Cost",
-                        money(monthly_cost)
-                    )
-
-                    col3.metric(
-                        "Annual Cost",
-                        money(monthly_cost * 12)
-                    )
-
-                    st.caption(
-                        f"Frequency: {item['frequency']}"
+                    confirm_subscription_delete = st.checkbox(
+                        "Confirm subscription deletion",
+                        key="confirm_subscription_delete"
                     )
 
                     if st.button(
                         "Delete Subscription",
-                        key=f"delete_sub_{item['id']}"
+                        key="delete_selected_subscription",
+                        disabled=not confirm_subscription_delete,
+                        width="stretch"
                     ):
 
-                        delete_subscription(item["id"])
+                        try:
 
-                        st.rerun()
+                            delete_subscription(
+                                subscription_options[
+                                    selected_subscription
+                                ]
+                            )
 
-            st.info(
-                "Estimated annual subscription spending: "
-                f"{money(monthly_subscriptions * 12)}"
-            )
+                            st.session_state[
+                                "commitment_notification"
+                            ] = "Subscription deleted successfully!"
 
-        else:
+                            st.rerun()
 
-            st.info(
-                "No subscriptions have been added yet."
-            )
+                        except Exception as error:
 
-        # =============================================
-        # AUTOMATIC RECURRING PAYMENT DETECTION
-        # =============================================
-
-        st.divider()
-
-        st.subheader("Automatic Subscription Detection")
-
-        st.caption(
-            "Identify possible recurring payments "
-            "from your saved expense transactions."
-        )
-
-        if st.button(
-            "Scan Transactions",
-            width="stretch"
-        ):
-
-            records = get_transactions()
-
-            detected = {}
-
-            for record in records:
-
-                if str(
-                    record.get("type", "")
-                ).lower() != "expense":
-
-                    continue
-
-                description = str(
-                    record.get("description") or ""
-                ).strip().lower()
-
-                if not description:
-
-                    continue
-
-                amount = round(
-                    float(record["amount"]),
-                    2
-                )
-
-                key = (description, amount)
-
-                if key not in detected:
-
-                    detected[key] = set()
-
-                detected[key].add(
-                    str(record["date"])
-                )
-
-            recurring = []
-
-            for (description, amount), dates in detected.items():
-
-                if len(dates) < 2:
-
-                    continue
-
-                try:
-
-                    ordered_dates = sorted(
-                        datetime.strptime(
-                            value[:10],
-                            "%Y-%m-%d"
-                        ).date()
-                        for value in dates
-                    )
-
-                except ValueError:
-
-                    continue
-
-                gaps = [
-                    (second - first).days
-                    for first, second in zip(
-                        ordered_dates,
-                        ordered_dates[1:]
-                    )
-                ]
-
-                if all(25 <= gap <= 35 for gap in gaps):
-
-                    estimated_frequency = "Monthly"
-
-                elif all(6 <= gap <= 8 for gap in gaps):
-
-                    estimated_frequency = "Weekly"
-
-                elif all(350 <= gap <= 380 for gap in gaps):
-
-                    estimated_frequency = "Yearly"
-
-                else:
-
-                    continue
-
-                recurring.append({
-                    "Description": description.title(),
-                    "Amount (₹)": amount,
-                    "Occurrences": len(dates),
-                    "Possible Frequency": estimated_frequency
-                })
-
-            if recurring:
-
-                st.success(
-                    "Possible recurring payments detected."
-                )
-
-                st.dataframe(
-                    pd.DataFrame(recurring),
-                    width="stretch",
-                    hide_index=True
-                )
-
-                st.warning(
-                    "These are possible recurring payments, "
-                    "not confirmed subscriptions. Review them "
-                    "before adding them manually."
-                )
+                            st.error(
+                                f"Unable to delete subscription: {error}"
+                            )
 
             else:
 
                 st.info(
-                    "No recurring payment patterns were detected "
-                    "in your saved transactions."
+                    "No subscriptions added yet. "
+                    "Add your first subscription above."
                 )
 
-    # =================================================
-    # DEBT MANAGEMENT
-    # =================================================
+            # =========================================
+            # AUTOMATIC SUBSCRIPTION DETECTION
+            # =========================================
 
-    with debt_tab:
+            with st.expander(
+                "🔍 Automatic Subscription Detection"
+            ):
 
-        st.subheader("Add a Debt Record")
-        if st.session_state.pop("debt_saved", False):
-            st.success("Debt record saved successfully!")
+                st.caption(
+                    "Scan saved expenses to identify possible "
+                    "recurring payments."
+                )
 
-        with st.form("add_debt_form", clear_on_submit=True):
+                if st.button(
+                    "Scan Transactions",
+                    type="primary",
+                    width="stretch",
+                    key="scan_recurring_payments"
+                ):
 
-            debt_name = st.text_input(
-                "Debt Name",
-                placeholder="Example: Education Loan"
-            )
+                    records = get_transactions()
+                    detected = {}
 
-            debt_amount = st.number_input(
-                "Outstanding Debt Amount (₹)",
-                min_value=1.0,
-                step=500.0
-            )
+                    for record in records:
 
-            monthly_payment = st.number_input(
-                "Monthly Repayment (₹)",
-                min_value=1.0,
-                step=100.0
-            )
+                        if str(
+                            record.get("type", "")
+                        ).lower() != "expense":
 
-            debt_submitted = st.form_submit_button(
-                "Save Debt",
-                width="stretch"
-            )
+                            continue
 
-            if debt_submitted:
+                        description = str(
+                            record.get("description") or ""
+                        ).strip().lower()
 
-                if not debt_name.strip():
+                        if not description:
+                            continue
 
-                    st.error(
-                        "Please enter a debt name."
-                    )
-
-                else:
-
-                                        duplicate = any(
-                        item["name"].strip().lower()
-                        == debt_name.strip().lower()
-                        and float(item["amount"]) == float(debt_amount)
-                        and float(item["monthly_payment"]) == float(monthly_payment)
-                        for item in get_debts()
-                    )
-
-                if duplicate:
-                        st.warning("This debt record already exists.")
-
-                else:
-                        add_debt(
-                            debt_name.strip(),
-                            debt_amount,
-                            monthly_payment
+                        amount = round(
+                            float(record["amount"]), 2
                         )
 
-                        st.session_state["debt_saved"] = True
-                        st.rerun()
+                        detection_key = (
+                            description,
+                            amount
+                        )
 
-        st.divider()
+                        if detection_key not in detected:
 
-        st.subheader("My Debt Records")
+                            detected[detection_key] = set()
 
-        if debts:
+                        detected[detection_key].add(
+                            str(record["date"])
+                        )
 
-            for item in debts:
+                    recurring = []
 
-                with st.container(border=True):
+                    for (
+                        description, amount
+                    ), dates in detected.items():
 
-                    st.markdown(
-                        f"### {item['name']}"
+                        if len(dates) < 2:
+                            continue
+
+                        try:
+
+                            ordered_dates = sorted(
+                                datetime.strptime(
+                                    value[:10],
+                                    "%Y-%m-%d"
+                                ).date()
+                                for value in dates
+                            )
+
+                        except ValueError:
+                            continue
+
+                        gaps = [
+                            (second - first).days
+                            for first, second in zip(
+                                ordered_dates,
+                                ordered_dates[1:]
+                            )
+                        ]
+
+                        if all(
+                            25 <= gap <= 35
+                            for gap in gaps
+                        ):
+
+                            estimated_frequency = "Monthly"
+
+                        elif all(
+                            6 <= gap <= 8
+                            for gap in gaps
+                        ):
+
+                            estimated_frequency = "Weekly"
+
+                        elif all(
+                            350 <= gap <= 380
+                            for gap in gaps
+                        ):
+
+                            estimated_frequency = "Yearly"
+
+                        else:
+                            continue
+
+                        recurring.append({
+                            "Description": description.title(),
+                            "Amount": money(amount),
+                            "Occurrences": len(dates),
+                            "Possible Frequency": estimated_frequency
+                        })
+
+                    if recurring:
+
+                        st.success(
+                            "Possible recurring payments detected."
+                        )
+
+                        st.dataframe(
+                            pd.DataFrame(recurring),
+                            hide_index=True,
+                            width="stretch"
+                        )
+
+                        st.warning(
+                            "Review these possible recurring payments "
+                            "before adding them as subscriptions."
+                        )
+
+                    else:
+
+                        st.info(
+                            "No recurring payment patterns detected."
+                        )
+
+        # =============================================
+        # DEBT MANAGEMENT
+        # =============================================
+
+        with debt_tab:
+
+            with st.expander(
+                "➕ Add New Debt",
+                expanded=False
+            ):
+
+                with st.form(
+                    "add_debt_form",
+                    border=False
+                ):
+
+                    c1, c2, c3 = st.columns(3)
+
+                    with c1:
+
+                        debt_name = st.text_input(
+                            "Debt Name",
+                            placeholder="Example: Education Loan"
+                        )
+
+                    with c2:
+
+                        debt_amount = st.number_input(
+                            "Outstanding Amount (₹)",
+                            min_value=1.0,
+                            value=None,
+                            placeholder="Enter debt amount",
+                            step=500.0
+                        )
+
+                    with c3:
+
+                        monthly_payment = st.number_input(
+                            "Monthly Repayment (₹)",
+                            min_value=1.0,
+                            value=None,
+                            placeholder="Enter monthly payment",
+                            step=100.0
+                        )
+
+                    debt_submitted = st.form_submit_button(
+                        "Save Debt",
+                        type="primary",
+                        width="stretch"
                     )
 
-                    outstanding = float(
-                        item["amount"]
-                    )
+                    if debt_submitted:
+
+                        if not debt_name.strip():
+
+                            st.warning(
+                                "Please enter a debt name."
+                            )
+
+                        elif debt_amount is None:
+
+                            st.warning(
+                                "Please enter the outstanding amount."
+                            )
+
+                        elif monthly_payment is None:
+
+                            st.warning(
+                                "Please enter the monthly repayment."
+                            )
+
+                        else:
+
+                            duplicate = any(
+                                item["name"].strip().lower()
+                                == debt_name.strip().lower()
+                                and float(item["amount"])
+                                == float(debt_amount)
+                                and float(item["monthly_payment"])
+                                == float(monthly_payment)
+                                for item in get_debts()
+                            )
+
+                            if duplicate:
+
+                                st.warning(
+                                    "This debt record already exists."
+                                )
+
+                            else:
+
+                                try:
+
+                                    add_debt(
+                                        debt_name.strip(),
+                                        float(debt_amount),
+                                        float(monthly_payment)
+                                    )
+
+                                    st.session_state[
+                                        "commitment_notification"
+                                    ] = "Debt record saved successfully!"
+
+                                    st.rerun()
+
+                                except Exception as error:
+
+                                    st.error(
+                                        f"Unable to save debt: {error}"
+                                    )
+
+            st.subheader("My Debt Records")
+
+            if debts:
+
+                debt_rows = []
+
+                for item in debts:
+
+                    outstanding = float(item["amount"])
 
                     repayment = float(
                         item["monthly_payment"]
                     )
 
-                    months_needed = (
-                        outstanding / repayment
+                    repayment_period = (
+                        f"{outstanding / repayment:.1f} months"
+                        if repayment > 0
+                        else "Not available"
                     )
 
-                    col1, col2, col3 = st.columns(3)
+                    debt_rows.append({
+                        "Debt Name": item["name"],
+                        "Outstanding Amount": money(outstanding),
+                        "Monthly Payment": money(repayment),
+                        "Estimated Repayment": repayment_period
+                    })
 
-                    col1.metric(
-                        "Outstanding Amount",
-                        money(outstanding)
+                st.dataframe(
+                    pd.DataFrame(debt_rows),
+                    hide_index=True,
+                    width="stretch",
+                    height=min(
+                        38 + len(debt_rows) * 35,
+                        250
+                    )
+                )
+
+                st.caption(
+                    "Repayment estimates exclude interest, "
+                    "fees and changes in loan terms."
+                )
+
+                with st.expander("Manage Debt Records"):
+
+                    debt_options = {
+                        f"{item['name']} - "
+                        f"{money(item['amount'])} "
+                        f"[ID: {item['id']}]": item["id"]
+                        for item in debts
+                    }
+
+                    selected_debt = st.selectbox(
+                        "Select Debt",
+                        list(debt_options.keys()),
+                        key="manage_debt_selection"
                     )
 
-                    col2.metric(
-                        "Monthly Payment",
-                        money(repayment)
-                    )
-
-                    col3.metric(
-                        "Estimated Repayment",
-                        f"{months_needed:.1f} months"
-                    )
-
-                    st.caption(
-                        "Repayment estimate excludes interest, "
-                        "fees and changes in loan terms."
+                    confirm_debt_delete = st.checkbox(
+                        "Confirm debt deletion",
+                        key="confirm_debt_delete"
                     )
 
                     if st.button(
                         "Delete Debt",
-                        key=f"delete_debt_{item['id']}"
+                        key="delete_selected_debt",
+                        disabled=not confirm_debt_delete,
+                        width="stretch"
                     ):
 
-                        delete_debt(item["id"])
+                        try:
 
-                        st.rerun()
+                            delete_debt(
+                                debt_options[selected_debt]
+                            )
 
-        else:
+                            st.session_state[
+                                "commitment_notification"
+                            ] = "Debt deleted successfully!"
 
-            st.info(
-                "No debt records have been added yet."
-            )
+                            st.rerun()
 
-    # =================================================
-    # FINANCIAL RISK ANALYSIS
-    # =================================================
+                        except Exception as error:
 
-    with analysis_tab:
-
-        st.subheader("Financial Risk Analysis")
-
-        monthly_income = st.number_input(
-            "Your Monthly Take-Home Income (₹)",
-            min_value=0.0,
-            value=0.0,
-            step=1000.0
-        )
-
-        total_commitments = (
-            monthly_subscriptions + monthly_debt
-        )
-
-        col1, col2 = st.columns(2)
-
-        col1.metric(
-            "Monthly Financial Commitments",
-            money(total_commitments)
-        )
-
-        col2.metric(
-            "Annual Subscription Cost",
-            money(monthly_subscriptions * 12)
-        )
-
-        if monthly_income > 0:
-
-            debt_ratio = (
-                monthly_debt / monthly_income
-            ) * 100
-
-            subscription_ratio = (
-                monthly_subscriptions / monthly_income
-            ) * 100
-
-            st.divider()
-
-            col1, col2 = st.columns(2)
-
-            col1.metric(
-                "Debt Payment-to-Income Ratio",
-                f"{debt_ratio:.1f}%"
-            )
-
-            col2.metric(
-                "Subscription-to-Income Ratio",
-                f"{subscription_ratio:.1f}%"
-            )
-
-            st.subheader("Financial Alerts")
-
-            if debt_ratio >= 40:
-
-                st.error(
-                    "High debt repayment burden. Review your "
-                    "budget and consider qualified financial "
-                    "guidance before taking additional debt."
-                )
-
-            elif debt_ratio >= 20:
-
-                st.warning(
-                    "A noticeable portion of your income "
-                    "goes towards debt repayments."
-                )
+                            st.error(
+                                f"Unable to delete debt: {error}"
+                            )
 
             else:
 
-                st.success(
-                    "Your recorded debt repayments are "
-                    "below the project's warning threshold."
+                st.info(
+                    "No debt records added yet."
                 )
 
-            if subscription_ratio >= 10:
+        # =============================================
+        # FINANCIAL RISK ANALYSIS
+        # =============================================
 
-                st.warning(
-                    "Subscriptions consume a significant "
-                    "portion of your income. Review unused "
-                    "or unnecessary services."
+        with analysis_tab:
+
+            st.caption(
+                "Understand how recurring financial commitments "
+                "affect your monthly income."
+            )
+
+            monthly_income = st.number_input(
+                "Monthly Take-Home Income (₹)",
+                min_value=0.0,
+                value=None,
+                placeholder="Enter monthly income",
+                step=1000.0,
+                key="commitments_monthly_income"
+            )
+
+            c1, c2 = st.columns(2)
+
+            c1.metric(
+                "Monthly Commitments",
+                money(total_commitments)
+            )
+
+            c2.metric(
+                "Annual Subscription Cost",
+                money(monthly_subscriptions * 12)
+            )
+
+            if monthly_income is not None and monthly_income > 0:
+
+                debt_ratio = (
+                    monthly_debt / monthly_income
+                ) * 100
+
+                subscription_ratio = (
+                    monthly_subscriptions / monthly_income
+                ) * 100
+
+                remaining_income = (
+                    monthly_income - total_commitments
+                )
+
+                c1, c2, c3 = st.columns(3)
+
+                c1.metric(
+                    "Debt-to-Income Ratio",
+                    f"{debt_ratio:.1f}%"
+                )
+
+                c2.metric(
+                    "Subscription Ratio",
+                    f"{subscription_ratio:.1f}%"
+                )
+
+                c3.metric(
+                    "Income After Commitments",
+                    money(remaining_income)
+                )
+
+                left, right = st.columns(2)
+
+                with left:
+
+                    with st.container(border=True):
+
+                        st.subheader("Income Allocation")
+
+                        st.write(
+                            f"Debt repayments: {debt_ratio:.1f}%"
+                        )
+
+                        st.progress(
+                            min(debt_ratio / 100, 1.0)
+                        )
+
+                        st.write(
+                            f"Subscriptions: {subscription_ratio:.1f}%"
+                        )
+
+                        st.progress(
+                            min(subscription_ratio / 100, 1.0)
+                        )
+
+                with right:
+
+                    with st.container(border=True):
+
+                        st.subheader("Financial Alerts")
+
+                        if debt_ratio >= 40:
+
+                            st.error(
+                                "High debt repayment burden. "
+                                "Review your budget."
+                            )
+
+                        elif debt_ratio >= 20:
+
+                            st.warning(
+                                "A noticeable portion of income "
+                                "goes towards debt."
+                            )
+
+                        else:
+
+                            st.success(
+                                "Debt repayments are below "
+                                "the project's warning threshold."
+                            )
+
+                        if subscription_ratio >= 10:
+
+                            st.warning(
+                                "Review unnecessary subscriptions."
+                            )
+
+                        else:
+
+                            st.info(
+                                "Regularly review recurring payments."
+                            )
+
+                        if total_commitments >= monthly_income:
+
+                            st.error(
+                                "Monthly commitments equal or "
+                                "exceed your income."
+                            )
+
+                st.caption(
+                    "Remaining income does not deduct other "
+                    "essential living expenses."
                 )
 
             else:
 
                 st.info(
-                    "Regularly review your subscriptions "
-                    "to avoid unnecessary spending."
+                    "Enter a positive monthly income to view "
+                    "your financial risk indicators."
                 )
 
-            if total_commitments >= monthly_income:
+            with st.expander("📘 Financial Education"):
 
-                st.error(
-                    "Your recorded monthly commitments equal "
-                    "or exceed your monthly income."
+                st.markdown(
+                    "**What is a debt trap?**"
                 )
 
-            else:
-
-                st.metric(
-                    "Income After Recorded Commitments",
-                    money(
-                        monthly_income - total_commitments
-                    )
+                st.write(
+                    "A debt trap occurs when a person repeatedly "
+                    "borrows money to repay existing debts."
                 )
 
-                st.caption(
-                    "This amount does not deduct other "
-                    "essential living expenses."
+                st.markdown(
+                    "**How can I reduce subscription spending?**"
                 )
 
-        else:
+                st.write(
+                    "Review recurring payments, cancel unused "
+                    "services and check automatic renewals."
+                )
 
-            st.info(
-                "Enter your monthly income to receive "
-                "personalised financial risk indicators."
-            )
+                st.markdown(
+                    "**How can I manage debt responsibly?**"
+                )
 
-        st.divider()
-
-        st.subheader("Financial Education")
-
-        with st.expander("What is a debt trap?"):
-
-            st.write(
-                "A debt trap occurs when a person struggles "
-                "to repay existing debts and repeatedly "
-                "borrows money to meet financial obligations."
-            )
-
-        with st.expander("How can I reduce subscription spending?"):
-
-            st.write(
-                "Review recurring payments, cancel unused "
-                "services and check automatic renewals "
-                "before their renewal dates."
-            )
-
-        with st.expander("How can I manage debt responsibly?"):
-
-            st.write(
-                "Track outstanding balances, understand "
-                "interest charges, make payments on time "
-                "and avoid unnecessary borrowing."
-            )
+                st.write(
+                    "Track outstanding balances, understand "
+                    "interest charges and make payments on time."
+                )
 
     st.caption(
         "Risk thresholds are illustrative project guidelines, "
-        "not universal financial standards. MoneyMentor "
-        "provides financial education, not investment advice."
+        "not universal financial standards. Educational use only."
     )
-            
-# ============================================================
-# PART 3: AI MONEY COACH
-# ============================================================
-
+   
+    
 elif page == "AI Money Coach":
+
+    st.markdown("""
+    <style>
+    [data-testid="stMainBlockContainer"] {
+    padding-top: 1.5rem !important;
+    padding-bottom: 0.3rem !important;
+    }
+
+    [data-testid="stMain"] h1 {
+        font-size: 30px !important;
+        color: #173b80 !important;
+        padding-bottom: 0 !important;
+    }
+
+    [data-testid="stMain"] h2 {
+        font-size: 20px !important;
+    }
+
+    [data-testid="stMain"] h3 {
+        font-size: 18px !important;
+    }
+
+    [data-testid="stMain"] [data-testid="stVerticalBlock"] {
+    gap: 0.3rem !important;
+    }
+
+    [data-testid="stChatMessage"] {
+        border-radius: 12px;
+        border: 1px solid #dbe5f5;
+        background-color: #ffffff;
+    }
+
+    [data-testid="stProgress"] div[role="progressbar"] > div {
+        background-color: #2563eb;
+    }
+    </style>
+    """, unsafe_allow_html=True)
 
     st.title("AI Money Coach")
 
-    st.write(
-        "Get simple educational insights based on your recorded "
-        "income, expenses and budgets."
+    st.caption(
+        "Your personal AI-powered financial wellbeing assistant."
     )
 
-    st.success(
-        "MoneyMentor Multi-Agent AI is enabled. "
-        "Get personalized financial guidance from "
-        "specialized financial agents."
-    )
+    # =================================================
+    # FINANCIAL OVERVIEW
+    # =================================================
 
     transactions = get_transactions()
+
+    total_income = 0.0
+    total_expenses = 0.0
+
+    coach_df = pd.DataFrame(
+        columns=["type", "amount", "category", "date"]
+    )
 
     if transactions:
 
@@ -2753,40 +3549,49 @@ elif page == "AI Money Coach":
             errors="coerce"
         ).fillna(0)
 
-        total_income = coach_df.loc[
-            coach_df["type"] == "Income",
-            "amount"
-        ].sum()
-
-        total_expenses = coach_df.loc[
-            coach_df["type"] == "Expense",
-            "amount"
-        ].sum()
-
-        balance = total_income - total_expenses
-
-        st.subheader("Your Financial Overview")
-
-        col1, col2, col3 = st.columns(3)
-
-        col1.metric(
-            "Recorded Income",
-            money(total_income)
+        total_income = float(
+            coach_df.loc[
+                coach_df["type"] == "Income",
+                "amount"
+            ].sum()
         )
 
-        col2.metric(
-            "Recorded Expenses",
-            money(total_expenses)
+        total_expenses = float(
+            coach_df.loc[
+                coach_df["type"] == "Expense",
+                "amount"
+            ].sum()
         )
 
-        col3.metric(
-            "Recorded Balance",
-            money(balance)
-        )
+    balance = total_income - total_expenses
 
-        st.divider()
+    c1, c2, c3 = st.columns(3)
 
-        st.subheader("Personalized Financial Insights")
+    c1.metric(
+        "Recorded Income",
+        money(total_income)
+    )
+
+    c2.metric(
+        "Recorded Expenses",
+        money(total_expenses)
+    )
+
+    c3.metric(
+        "Recorded Balance",
+        money(balance)
+    )
+
+    # =================================================
+    # FINANCIAL INSIGHTS AND BUDGET RECOMMENDATIONS
+    # =================================================
+
+    with st.expander(
+        "📊 Financial Insights & Budget Recommendations",
+        expanded=False
+    ):
+
+        st.markdown("**Personalized Financial Insights**")
 
         if total_income > 0:
 
@@ -2797,25 +3602,26 @@ elif page == "AI Money Coach":
             if savings_rate >= 30:
 
                 st.success(
-                    f"Your recorded balance is {savings_rate:.1f}% "
-                    "of your recorded income. Keep building your savings "
-                    "while maintaining a realistic budget."
+                    f"Your recorded balance is "
+                    f"{savings_rate:.1f}% of your income. "
+                    "Maintain a realistic budget and "
+                    "continue building your savings."
                 )
 
             elif savings_rate >= 10:
 
                 st.info(
-                    f"Your recorded balance is {savings_rate:.1f}% "
-                    "of your recorded income. Review your spending "
-                    "to identify opportunities to save more."
+                    f"Your recorded balance is "
+                    f"{savings_rate:.1f}% of your income. "
+                    "Review your spending to identify "
+                    "opportunities to save more."
                 )
 
             else:
 
                 st.warning(
-                    "Your recorded balance is relatively low compared "
-                    "with your income. Review essential and non-essential "
-                    "expenses before setting new savings targets."
+                    "Your recorded balance is relatively low. "
+                    "Review essential and non-essential expenses."
                 )
 
         else:
@@ -2827,7 +3633,6 @@ elif page == "AI Money Coach":
         if total_expenses > 0:
 
             category_totals = (
-
                 coach_df[
                     coach_df["type"] == "Expense"
                 ]
@@ -2836,22 +3641,18 @@ elif page == "AI Money Coach":
                 .sort_values(ascending=False)
             )
 
-            largest_category = category_totals.index[0]
+            if not category_totals.empty:
 
-            largest_amount = category_totals.iloc[0]
+                largest_category = category_totals.index[0]
+                largest_amount = category_totals.iloc[0]
 
-            st.info(
-                f"Your highest recorded spending category is "
-                f"**{largest_category}**, with expenses of "
-                f"{money(largest_amount)}. Review this category "
-                "to see whether any spending can be reduced."
-            )
+                st.info(
+                    f"Highest spending category: "
+                    f"**{largest_category}** — "
+                    f"{money(largest_amount)}"
+                )
 
-        # ----------------------------------------------------
-        # Budget Alerts
-        # ----------------------------------------------------
-
-        st.subheader("Budget Recommendations")
+        st.markdown("**Budget Recommendations**")
 
         current_month = date.today().strftime("%Y-%m")
 
@@ -2877,7 +3678,6 @@ elif page == "AI Money Coach":
             for budget in current_budgets:
 
                 category = budget["category"]
-
                 limit = float(budget["amount"])
 
                 spent = float(
@@ -2894,76 +3694,48 @@ elif page == "AI Money Coach":
                     if usage > 100:
 
                         st.warning(
-                            f"{category}: You have exceeded your budget "
-                            f"by {money(spent - limit)}."
+                            f"{category}: Budget exceeded by "
+                            f"{money(spent - limit)}."
                         )
 
                     elif usage >= 80:
 
                         st.info(
-                            f"{category}: You have used "
-                            f"{usage:.1f}% of your monthly budget."
+                            f"{category}: "
+                            f"{usage:.1f}% of budget used."
                         )
 
                     else:
 
                         st.success(
-                            f"{category}: Your spending is within "
+                            f"{category}: Spending is within "
                             "the planned budget."
                         )
 
         else:
 
             st.info(
-                "Create monthly budgets to receive category-wise "
-                "budget recommendations."
+                "Create monthly budgets to receive recommendations."
             )
 
-    else:
+    # =================================================
+    # AI FINANCIAL ASSISTANT
+    # =================================================
 
-        st.info(
-            "Start by adding income and expense transactions. "
-            "Your Money Coach will use those records to provide insights."
-        )
-
-    st.divider()
-
-    st.subheader("AI Financial Assistant")
-
-    st.write(
-        "Ask questions about your spending, savings, budgets, "
-        "financial goals, emergency funds and debt management."
-    )
+    st.subheader("🤖 AI Financial Assistant")
 
     st.caption(
         "Powered by MoneyMentor's Multi-Agent AI System"
     )
 
-    # Financial data permission
+    permission_col, clear_col = st.columns([3, 1])
 
-    use_financial_data = st.checkbox(
-        "Allow AI to use my financial records",
-        value=False,
-        key="money_coach_data_permission"
-    )
+    with permission_col:
 
-    st.caption(
-        "Your questions and, when permission is enabled, "
-        "relevant financial records and recent conversation "
-        "may be sent to Google Gemini."
-    )
-
-    if use_financial_data:
-
-        st.success(
-            "Personalized Mode: Financial data access enabled."
-        )
-
-    else:
-
-        st.info(
-            "General Guidance Mode: Saved financial records "
-            "will not be shared with the AI."
+        use_financial_data = st.checkbox(
+            "Allow AI to use my financial records",
+            value=False,
+            key="money_coach_data_permission"
         )
 
     # Initialize chat history
@@ -2972,13 +3744,11 @@ elif page == "AI Money Coach":
 
         st.session_state.multi_agent_messages = []
 
-    # Remove old single-agent chat history
-
     if "money_coach_messages" in st.session_state:
 
         del st.session_state["money_coach_messages"]
 
-    # Track financial data permission changes
+    # Track permission changes
 
     if "previous_coach_permission" not in st.session_state:
 
@@ -2997,257 +3767,275 @@ elif page == "AI Money Coach":
             use_financial_data
         )
 
-        st.info(
-            "Chat history has been cleared because "
-            "your financial data permission changed."
+        st.toast(
+            "Chat history cleared because permission changed.",
+            icon="🔒"
         )
 
-    # Display available agents
+    with clear_col:
 
-    with st.expander("View Available AI Agents"):
+        if st.button(
+            "Clear Chat History",
+            key="clear_multi_agent_chat",
+            width="stretch"
+        ):
 
-        st.markdown("""
-        - **Supervisor Agent** — Automatic agent selection
-        - **Spending Analysis Agent** — Income and expenses
-        - **Budget Planning Agent** — Budget monitoring
-        - **Savings and Goals Agent** — Financial goals
-        - **Emergency Fund Agent** — Emergency savings
-        - **Subscription and Debt Agent** — Financial commitments
-        - **Financial Education Agent** — Financial literacy
-        - **Financial Safety Agent** — Basic safety checks
-        """)
+            st.session_state.multi_agent_messages = []
 
-    # Safety information
+            st.rerun()
+
+    if use_financial_data:
+
+        st.caption(
+            "🟢 Personalized Mode — Relevant financial records "
+            "and recent conversation may be shared with Gemini."
+        )
+
+    else:
+
+        st.caption(
+            "🔒 General Guidance Mode — Saved financial "
+            "records are not shared with the AI."
+        )
 
     st.caption(
-        "Basic financial safety checks are enabled. "
+        "Questions may be sent to Google Gemini. "
         "Never share passwords, OTPs, PINs or card details."
     )
 
-    # Clear chat history
+    # =================================================
+    # CHAT INTERFACE
+    # =================================================
 
-    if st.button(
-        "Clear Chat History",
-        key="clear_multi_agent_chat"
-    ):
+    with st.container(border=True):
 
-        st.session_state.multi_agent_messages = []
+        if not st.session_state.multi_agent_messages:
 
-        st.rerun()
+            st.markdown("**👋 Welcome to MoneyMentor AI!**")
 
-    # Display previous messages
+            st.write(
+                "Ask me about expenses, budgeting, savings, "
+                "financial goals, emergency funds or debt management."
+            )
 
-    for message in st.session_state.multi_agent_messages:
+            st.caption(
+                "Try asking: How can I improve my savings?"
+            )
 
-        with st.chat_message(message["role"]):
+        # Display previous messages
 
-            if message["role"] == "assistant":
+        for message in st.session_state.multi_agent_messages:
 
-                if message.get("agent"):
+            with st.chat_message(message["role"]):
 
-                    st.markdown(
-                        f"**{message['agent']}**"
-                    )
+                if message["role"] == "assistant":
 
-                if message.get("routing_method"):
+                    if message.get("agent"):
 
-                    st.caption(
-                        f"Routing method: "
-                        f"{message['routing_method']}"
-                    )
+                        st.markdown(
+                            f"**{message['agent']}**"
+                        )
 
-                if not message.get("success", True):
+                    if message.get("routing_method"):
 
-                    st.warning(message["content"])
+                        st.caption(
+                            f"Routing method: "
+                            f"{message['routing_method']}"
+                        )
+
+                    if not message.get("success", True):
+
+                        st.warning(message["content"])
+
+                    else:
+
+                        st.markdown(message["content"])
 
                 else:
 
                     st.markdown(message["content"])
 
-            else:
+        # Chat input inside the container
 
-                st.markdown(message["content"])
+        user_question = st.chat_input(
+            "Ask your MoneyMentor AI Coach..."
+        )
 
-    # User question input
+        if user_question:
 
-    user_question = st.chat_input(
-        "Ask your MoneyMentor AI Coach..."
-    )
+            input_check = safety_agent(user_question)
 
-    if user_question:
+            if not input_check["safe"]:
 
-        # Check input before saving it to history
+                with st.chat_message("assistant"):
 
-        input_check = safety_agent(user_question)
-
-        if not input_check["safe"]:
-
-            with st.chat_message("assistant"):
-
-                st.markdown("**Financial Safety Agent**")
-
-                st.warning(input_check["message"])
-
-        else:
-
-            # Prepare conversation history
-
-            conversation_history = ""
-
-            if use_financial_data:
-
-                conversation_history = "\n".join(
-                    f"{msg['role']}: {msg['content']}"
-                    for msg in
-                    st.session_state.multi_agent_messages[-10:]
-                    if msg.get("success", True)
-                )
-
-            # Save user message
-
-            st.session_state.multi_agent_messages.append({
-                "role": "user",
-                "content": user_question
-            })
-
-            with st.chat_message("user"):
-
-                st.markdown(user_question)
-
-            # Execute multi-agent system
-
-            with st.chat_message("assistant"):
-
-                with st.spinner(
-                    "MoneyMentor is selecting the best "
-                    "financial agent for your question..."
-                ):
-
-                    result = run_money_coach(
-                        question=user_question,
-                        use_financial_data=use_financial_data,
-                        conversation_history=conversation_history
+                    st.markdown(
+                        "**Financial Safety Agent**"
                     )
 
-                agent_name = result.get(
-                    "agent",
-                    "MoneyMentor AI"
-                )
+                    st.warning(
+                        input_check["message"]
+                    )
 
-                routing_method = result.get(
-                    "routing_method",
-                    "Unknown"
-                )
+            else:
 
-                ai_response = result.get(
-                    "response",
-                    "Unable to generate a response."
-                )
+                conversation_history = ""
 
-                success = result.get(
-                    "success",
-                    False
-                )
+                if use_financial_data:
 
-                # Display selected agent
-
-                st.markdown(
-                    f"**{agent_name}**"
-                )
-
-                st.caption(
-                    f"Routing method: {routing_method}"
-                )
-
-                # Display final response
-
-                if success:
-
-                    st.markdown(ai_response)
-
-                else:
-
-                    st.warning(ai_response)
-
-                # Save assistant response
+                    conversation_history = "\n".join(
+                        f"{msg['role']}: {msg['content']}"
+                        for msg in
+                        st.session_state.multi_agent_messages[-10:]
+                        if msg.get("success", True)
+                    )
 
                 st.session_state.multi_agent_messages.append({
-                    "role": "assistant",
-                    "content": ai_response,
-                    "agent": agent_name,
-                    "routing_method": routing_method,
-                    "success": success
+                    "role": "user",
+                    "content": user_question
                 })
 
-            
-    # --------------------------------------------------------
-    # Financial Education
-    # --------------------------------------------------------
+                with st.chat_message("user"):
 
-    st.subheader("Learn Money Basics")
+                    st.markdown(user_question)
 
-    with st.expander("1. What is a budget?"):
+                with st.chat_message("assistant"):
 
-        st.write(
-            "A budget is a plan for how you will use your income. "
-            "It helps you track spending, manage needs and save money "
-            "for future goals."
+                    with st.spinner(
+                        "MoneyMentor AI is analyzing your question..."
+                    ):
+
+                        result = run_money_coach(
+                            question=user_question,
+                            use_financial_data=use_financial_data,
+                            conversation_history=conversation_history
+                        )
+
+                    agent_name = result.get(
+                        "agent",
+                        "MoneyMentor AI"
+                    )
+
+                    routing_method = result.get(
+                        "routing_method",
+                        "Unknown"
+                    )
+
+                    ai_response = result.get(
+                        "response",
+                        "Unable to generate a response."
+                    )
+
+                    success = result.get(
+                        "success",
+                        False
+                    )
+
+                    st.markdown(
+                        f"**{agent_name}**"
+                    )
+
+                    st.caption(
+                        f"Routing method: {routing_method}"
+                    )
+
+                    if success:
+
+                        st.markdown(ai_response)
+
+                    else:
+
+                        st.warning(ai_response)
+
+                    st.session_state.multi_agent_messages.append({
+                        "role": "assistant",
+                        "content": ai_response,
+                        "agent": agent_name,
+                        "routing_method": routing_method,
+                        "success": success
+                    })
+
+    # =================================================
+    # AVAILABLE AI AGENTS
+    # =================================================
+
+    with st.expander(
+        "🤖 View Available AI Agents",
+        expanded=False
+    ):
+
+        a1, a2 = st.columns(2)
+
+        with a1:
+
+            st.markdown("""
+- **Supervisor Agent** — Agent selection
+- **Spending Analysis Agent** — Income and expenses
+- **Budget Planning Agent** — Budget monitoring
+- **Savings and Goals Agent** — Financial goals
+            """)
+
+        with a2:
+
+            st.markdown("""
+- **Emergency Fund Agent** — Emergency savings
+- **Subscription and Debt Agent** — Financial commitments
+- **Financial Education Agent** — Financial literacy
+- **Financial Safety Agent** — Basic safety checks
+            """)
+
+    # =================================================
+    # FINANCIAL EDUCATION
+    # =================================================
+
+    with st.expander(
+        "📘 Learn Money Basics",
+        expanded=False
+    ):
+
+        topics = {
+
+            "What is a budget?":
+                "A budget is a plan for using your income. "
+                "It helps manage expenses and save money.",
+
+            "What is an emergency fund?":
+                "Money saved for unexpected expenses such as "
+                "medical bills, urgent repairs or job loss.",
+
+            "What is a subscription trap?":
+                "Recurring payments that continue even when "
+                "you no longer use the service.",
+
+            "What is a debt trap?":
+                "A situation where borrowing and repayment "
+                "costs become difficult to manage.",
+
+            "What is the difference between needs and wants?":
+                "Needs are essential expenses. Wants are "
+                "optional purchases for comfort or entertainment.",
+
+            "Why should you track expenses?":
+                "Expense tracking helps identify unnecessary "
+                "spending and improve financial decisions."
+        }
+
+        selected_topic = st.selectbox(
+            "Select a financial topic",
+            list(topics.keys()),
+            key="money_basics_topic"
         )
 
-    with st.expander("2. What is an emergency fund?"):
-
-        st.write(
-            "An emergency fund is money kept aside for unexpected "
-            "situations such as medical expenses, urgent repairs "
-            "or temporary loss of income."
-        )
-
-    with st.expander("3. What is a subscription trap?"):
-
-        st.write(
-            "A subscription trap happens when recurring payments "
-            "continue even though you no longer use the service. "
-            "Review subscriptions regularly and cancel unused ones."
-        )
-
-    with st.expander("4. What is a debt trap?"):
-
-        st.write(
-            "A debt trap occurs when borrowing and repayment costs "
-            "become difficult to manage. Understand repayment terms "
-            "and avoid borrowing beyond your repayment capacity."
-        )
-
-    with st.expander("5. What is the difference between needs and wants?"):
-
-        st.write(
-            "Needs are essential expenses such as food, housing "
-            "and basic utilities. Wants are optional purchases "
-            "that improve comfort or entertainment."
-        )
-
-    with st.expander("6. Why should you track expenses?"):
-
-        st.write(
-            "Tracking expenses helps you understand where your money "
-            "goes, identify unnecessary spending and make better "
-            "financial decisions."
-        )
+        st.info(topics[selected_topic])
 
     st.caption(
-        "MoneyMentor provides financial education and budgeting support. "
-        "It does not provide investment advice, sell financial products "
-        "or replace professional financial advice."
+        "MoneyMentor provides educational financial guidance "
+        "and does not replace professional financial advice."
     )
 
 st.markdown(
-    """
-    <div style="text-align:center; padding:15px; color:#64748b;">
-        <strong>MoneyMentor</strong><br>
-        Budgeting and Financial-Wellbeing Coach<br>
-        <small>Understand your money. Plan your future.</small>
-    </div>
-    """,
+    '<div class="moneymentor-footer">'
+    'MoneyMentor | Educational financial wellbeing support.'
+    '</div>',
     unsafe_allow_html=True
 )
-

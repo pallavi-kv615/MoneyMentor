@@ -1082,10 +1082,7 @@ elif page == "Income & Expenses":
 
     st.title("Income & Expenses")
 
-    if st.session_state.get("transaction_saved", False):
-        st.success("Transaction saved successfully!")
-        st.toast("Transaction saved successfully!", icon="✅")
-
+    
     st.caption(
         "Record your income and expenses to understand your cash flow."
     )
@@ -1135,6 +1132,8 @@ elif page == "Income & Expenses":
             amount = st.number_input(
                 "Amount (₹)",
                 min_value=1.0,
+                value=None,
+                placeholder="Enter amount",
                 step=100.0
             )
 
@@ -1147,7 +1146,11 @@ elif page == "Income & Expenses":
 
                 st.session_state["transaction_saved"] = False
 
-                if not description.strip():
+                if amount is None:
+
+                    st.warning("Please enter an amount.")
+
+                elif not description.strip():
 
                     st.error(
                         "Please enter a transaction description."
@@ -1166,10 +1169,9 @@ elif page == "Income & Expenses":
 
                     if saved:
 
-                        st.session_state["transaction_saved"] = True
+                        st.success("Transaction saved successfully!", icon="✅")
 
-                        st.rerun()
-
+                        st.toast("Transaction saved successfully!", icon="✅")
                     else:
 
                         st.warning(

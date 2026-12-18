@@ -1,5 +1,4 @@
-﻿
-import streamlit as st
+﻿import streamlit as st
 import pandas as pd
 import plotly.express as px
 
@@ -1083,7 +1082,7 @@ elif page == "Income & Expenses":
 
     st.title("Income & Expenses")
 
-    if st.session_state.pop("transaction_saved", False):
+    if st.session_state.get("transaction_saved", False):
         st.success("Transaction saved successfully!")
         st.toast("Transaction saved successfully!", icon="✅")
 
@@ -1146,6 +1145,8 @@ elif page == "Income & Expenses":
 
             if submitted:
 
+                st.session_state["transaction_saved"] = False
+
                 if not description.strip():
 
                     st.error(
@@ -1161,6 +1162,7 @@ elif page == "Income & Expenses":
                         description,
                         amount
                     )
+        
 
                     if saved:
 
@@ -1533,10 +1535,13 @@ elif page == "Budget Planner":
         "Plan your monthly spending and track your expenses."
     )
 
+    if st.session_state.get("budget_notification"):
+        st.success(st.session_state["budget_notification"])
+
     if st.session_state.pop("budget_deleted", False):
         st.success("Budget deleted successfully!")
         st.toast("Budget deleted successfully!", icon="✅")
-
+        
     # SET MONTHLY BUDGET
 
     with st.container(border=True):
@@ -1594,14 +1599,14 @@ elif page == "Budget Planner":
                             float(budget_amount)
                         )
 
-                        st.success(
-                            f"Budget saved for {budget_category}!"
+                        st.session_state["budget_notification"] = (
+                            f"Budget saved for {budget_category} successfully!"
                         )
 
-                        st.toast(
-                            "Budget saved successfully!",
-                            icon="✅"
-                        )
+                        st.rerun()
+
+
+
 
                     except Exception as error:
 
@@ -1983,8 +1988,8 @@ elif page == "Financial Goals":
         "Set savings goals, track your progress and plan your future."
     )
 
-    notification = st.session_state.pop(
-        "goal_notification", None
+    notification = st.session_state.get(
+    "goal_notification", None
     )
 
     if notification:
@@ -2391,8 +2396,8 @@ elif page == "Emergency Fund":
         "Build your financial safety fund for unexpected expenses."
     )
 
-    notification = st.session_state.pop(
-        "emergency_notification", None
+    notification = st.session_state.get(
+    "emergency_notification", None
     )
 
     if notification:
@@ -2694,8 +2699,8 @@ elif page == "Subscriptions & Debt":
         "Manage recurring payments, debts and financial commitments."
     )
 
-    notification = st.session_state.pop(
-        "commitment_notification", None
+    notification = st.session_state.get(
+    "commitment_notification", None
     )
 
     if notification:

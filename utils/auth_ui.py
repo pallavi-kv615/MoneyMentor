@@ -205,14 +205,12 @@ section.main .block-container {
     left, center, right = st.columns([1, 10, 1])
     with center:
 
-        login_tab, register_tab = st.tabs([
-            "🔐 Login",
-            "📝 Create Account"
-        ])
+        if "auth_mode" not in st.session_state:
+            st.session_state["auth_mode"] = "login"
 
         # LOGIN
 
-        with login_tab:
+        if st.session_state["auth_mode"] == "login":
 
             st.markdown("""
             <h3 style="color:#173C83;
@@ -276,10 +274,19 @@ section.main .block-container {
                             st.error(
                                 "Invalid email or password."
                             )
+            if st.button(
+                "Don't have an account? Create Account",
+                key="go_to_register",
+                type="secondary",
+                width="stretch"
+            ):
+                st.session_state["auth_mode"] = "register"
+                st.rerun()
+
 
         # REGISTRATION
 
-        with register_tab:
+        else:
 
             st.markdown("""
             <h3 style="color:#173C83;
@@ -367,12 +374,20 @@ section.main .block-container {
                             st.success(message)
 
                             st.info(
-                                "Open the Login tab to access your account."
+                                "Click Login below to access your account."
                             )
 
                         else:
 
                             st.error(message)
+            if st.button(
+                "Already have an account? Login",
+                key="go_to_login",
+                type="tertiary",
+                width="stretch"
+            ):
+                st.session_state["auth_mode"] = "login"
+                st.rerun()
 
         st.markdown("""
         <div class="auth-footer">
